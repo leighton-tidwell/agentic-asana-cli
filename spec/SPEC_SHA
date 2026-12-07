@@ -1,5 +1,5 @@
 {
-  "commit": "afaf1635e16da939717b5824c6669aeaaf9520fa",
-  "sha256": "2f7ffc2ad8efc7ccead50377aaebf3ba8d53f74d0c54fe509e411b5ca5290e51",
-  "source": "https://raw.githubusercontent.com/Asana/openapi/afaf1635e16da939717b5824c6669aeaaf9520fa/defs/asana_oas.yaml"
+  "commit": "9f8a4e456c3d6c6e231035f50fb82c3f5bb56af5",
+  "sha256": "50a91e62df99703f661b0601df4d5fab67516fd312ab817b6e61a8d5d581eb72",
+  "source": "https://raw.githubusercontent.com/Asana/openapi/9f8a4e456c3d6c6e231035f50fb82c3f5bb56af5/defs/asana_oas.yaml"
 }
