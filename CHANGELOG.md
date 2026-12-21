@@ -8,7 +8,7 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 - **Node.js 22.12 or newer is now required (was 20).** All dependencies were updated to their latest stable releases; `commander` 15 is ESM-only and requires Node.js `>=22.12.0`, so `engines.node` and the CI matrix (now Node 22, 24 and 26) moved with it. Node.js 20 reached end of life in April 2026.
 - **Linting moved from ESLint to Biome** (`npm run lint` now runs `biome lint --error-on-warnings`). Formatting stays on Prettier. TypeScript moved from 5.9 to 7.1.
-- **GitHub Actions updated to their latest releases**, every one pinned to a full commit SHA, including the two Pages actions that were on floating tags.
+- **GitHub Actions updated to their latest releases**, every one pinned to a full commit SHA, including the two Pages actions that were on floating tags. `softprops/action-gh-release` is on v3.0.6 rather than the day-old v3.1.0.
 - **Asana OpenAPI specification synced** from `afaf163` to `b3d899a`. The generated catalog grows from 249 to 311 commands. No command was removed.
   - **New:** Asana Command resources (`command-tickets`, `command-to-dos`, `command-releases`, `command-teamspaces`, `command-labels`, `command-memberships`, `command-coding-agent-sessions`), `tables`, `records`, `notifications`, `projects rollup-project`, `tasks rollup-task` and stories for records.
   - **Breaking, from Asana:** `asn roles get-roles` now requires `--workspace`.
@@ -17,6 +17,7 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 ### Security
 
+- **Extra command-line arguments are no longer echoed in the "too many arguments" error.** `commander` 15 began listing them, which would have printed a token typed as a stray argument to stderr. The error reports only the count, as before.
 - **`records create-record` under read-only protection:** the owning workspace is now resolved from the record's `table` on the server. Without this, a `workspace` value in the request body would have been taken as the owner of an endpoint that has no such field.
 - **Other Asana Command creates fail closed under read-only protection:** ticket, label, membership and coding agent session creates exit 4 (`READONLY_UNRESOLVED`) whenever a read-only workspace is configured, because the request does not name a container the CLI can verify. Updates and deletes of existing Command resources resolve through the addressed resource (`/command/<type>/<gid>`). With no read-only workspace configured nothing changes.
 - **Batch requests could mutate a read-only workspace (found in review of this change, present before it):** `asn batch-api create-batch-request` accepted a mutating sub-request whenever its own `data.workspace` named a writable workspace, without checking what the sub-request really addressed. The same request sent on its own was refused. Under read-only protection a batch that contains a mutation is now always refused: `READONLY_BLOCKED` when it names a read-only workspace, `READONLY_UNRESOLVED` otherwise. Batches of `GET` requests, and all batches when no read-only workspace is configured, are unchanged. Send mutations one by one so each is verified against the server.

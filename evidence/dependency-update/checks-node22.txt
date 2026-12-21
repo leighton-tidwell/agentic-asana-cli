@@ -14,7 +14,7 @@ $ npm run lint
 > @agentic-asana/asn@0.1.5 lint
 > biome lint --error-on-warnings src tests codegen scripts/*.ts
 
-Checked 32 files in 15ms. No fixes applied.
+Checked 33 files in 16ms. No fixes applied.
 => exit 0
 
 $ npm run format:check
@@ -27,15 +27,15 @@ All matched files use Prettier code style!
 => exit 0
 
 $ npm test
-1..157
-# tests 157
+1..168
+# tests 168
 # suites 0
-# pass 157
+# pass 168
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 3579.629584
+# duration_ms 4079.555417
 => exit 0
 
 $ npm run build
@@ -51,7 +51,7 @@ $ npm run test:api-coverage
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 115.297625
+# duration_ms 122.597375
 => exit 0
 
 $ npm run test:packaging
@@ -68,13 +68,13 @@ $ npm run docs:build
 [32m✓[0m rendering pages...
 - generating sitemap...
 [32m✓[0m generating sitemap...
-build complete in 2.01s.
+build complete in 2.21s.
 => exit 0
 
 $ npm pack --pack-destination <tmp>/pack
-npm notice unpacked size: 588.0 kB
-npm notice shasum: bf1a252dea20efb2f15488b999840b63db5973ac
-npm notice integrity: sha512-GmCHRjQBGDIua[...]ne4r11qo7t+Ow==
+npm notice unpacked size: 716.8 kB
+npm notice shasum: 03c8d9864a9805e49f25fd5b32dd17427597801a
+npm notice integrity: sha512-5lkUATeLxjMox[...]tZ6bl75HOKCaA==
 npm notice total files: 43
 npm notice
 agentic-asana-asn-0.1.5.tgz
@@ -82,7 +82,7 @@ agentic-asana-asn-0.1.5.tgz
 
 $ npm install --prefix <tmp>/install --global <tmp>/pack/agentic-asana-asn-0.1.5.tgz
 
-added 2 packages in 549ms
+added 2 packages in 160ms
 => exit 0
 
 $ asn --version (packed install)

@@ -1,0 +1,11 @@
+# New test tests/unit/excess-arguments.test.ts
+$ node --import tsx --test tests/unit/excess-arguments.test.ts   (src/main.ts without the fix)
+pass 1, fail 1
+$ same command with the fix
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+
+$ git diff --stat origin/main -- tests   (existing tests untouched; one new file)
+ tests/unit/excess-arguments.test.ts | 55 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
