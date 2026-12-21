@@ -55,18 +55,46 @@ export function enforceReadOnly(
         );
       }
       const actionPath = action.relative_path.split('?')[0];
-      const actionWorkspace =
-        actionPath === '/webhooks'
-          ? workspaces.find(
-              (workspace) => workspace.gid === String(action.data?.resource),
-            )?.gid
-          : action.data?.workspace === undefined
-            ? undefined
-            : String(action.data.workspace);
-      enforceReadOnly(action.method, actionWorkspace, workspaces, {
-        path: action.relative_path,
-        body: { data: action.data },
-      });
+      if (!MUTATING_METHODS.has(action.method.toUpperCase())) continue;
+      if (actionPath === '/batch') {
+        enforceReadOnly(action.method, undefined, workspaces, {
+          path: action.relative_path,
+          body: { data: action.data },
+        });
+        continue;
+      }
+      if (actionPath === '/webhooks') {
+        // A webhook whose resource is itself a configured workspace: the gid
+        // is the proof. Anything else is unresolved.
+        enforceReadOnly(
+          action.method,
+          workspaces.find(
+            (workspace) => workspace.gid === String(action.data?.resource),
+          )?.gid,
+          workspaces,
+        );
+        continue;
+      }
+      // A sub-request's `data.workspace` is written by the caller. It can
+      // prove a block, never a permission: a mutation that names a read-only
+      // workspace is refused as such, and every other mutation is refused as
+      // unresolved, because a batch is checked before anything is sent and
+      // the owner of each addressed resource is only known to the server.
+      const claimed = action.data?.workspace;
+      const claimedGid =
+        claimed && typeof claimed === 'object'
+          ? (claimed as { gid?: unknown }).gid
+          : claimed;
+      if (
+        (typeof claimedGid === 'string' || typeof claimedGid === 'number') &&
+        readonly.some((workspace) => workspace.gid === String(claimedGid))
+      ) {
+        enforceReadOnly(action.method, String(claimedGid), workspaces);
+      }
+      throw new CliError(
+        'READONLY_UNRESOLVED',
+        'batch mutations cannot be verified against a workspace while read-only protection is active; send each request on its own',
+      );
     }
     return;
   }

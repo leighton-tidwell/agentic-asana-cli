@@ -1,0 +1,35 @@
+$ npm run spec:update
+Unknown command: "run spec:update"
+
+
+Did you mean this?
+  npm run spec:update # run the "spec:update" package script
+To see a list of supported npm commands, run:
+  npm help
+[exit 1]
+$ npm run codegen
+Unknown command: "run codegen"
+
+
+Did you mean this?
+  npm run codegen # run the "codegen" package script
+To see a list of supported npm commands, run:
+  npm help
+[exit 1]
+$ npm run docs:generate-commands
+Unknown command: "run docs:generate-commands"
+
+
+Did you mean this?
+  npm run docs:generate-commands # run the "docs:generate-commands" package script
+To see a list of supported npm commands, run:
+  npm help
+[exit 1]
+$ cmp regenerated files against the committed ones
+identical: no drift left
+[exit 0]
+{
+  "commit": "b3d899aaf039cac22011530a8b145b4f90c9791d",
+  "sha256": "c58f3effacab0f9e1aaeb23ce279b06bedef3411a5651b7fbb8646d3dd515ecc",
+  "source": "https://raw.githubusercontent.com/Asana/openapi/b3d899aaf039cac22011530a8b145b4f90c9791d/defs/asana_oas.yaml"
+}

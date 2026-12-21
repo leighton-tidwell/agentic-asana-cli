@@ -1,0 +1,6 @@
+$ npm run build
+
+> @agentic-asana/asn@0.1.5 build
+> tsc -p tsconfig.json
+
+[exit 0]

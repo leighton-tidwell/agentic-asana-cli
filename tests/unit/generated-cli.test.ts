@@ -4,7 +4,9 @@ import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { test } from 'node:test';
+import { buildRequest } from '../../src/dispatch.js';
 import { createProgram } from '../../src/main.js';
+import { loadManifest } from '../../src/manifest.js';
 
 const root = resolve(import.meta.dirname, '../..');
 
@@ -552,6 +554,89 @@ test('generated webhook creation fails closed instead of trusting outer workspac
     assert.equal(run.status, 4, run.stderr);
     assert.equal(run.stdout, '');
     assert.equal(JSON.parse(run.stderr).error.code, 'READONLY_UNRESOLVED');
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('read-only guard looks up the addressed resource, including nested Command resources', () => {
+  const manifest = loadManifest();
+  const lookupFor = (operationId: string, positional: string[]) => {
+    const entry = manifest.commands.find(
+      (command) => command.operationId === operationId,
+    );
+    assert.ok(entry, operationId);
+    return buildRequest(entry, positional, {}).workspaceLookupPath;
+  };
+
+  assert.equal(lookupFor('updateTask', ['123']), '/tasks/123');
+  assert.equal(lookupFor('updateRecord', ['123']), '/records/123');
+  assert.equal(lookupFor('deleteTable', ['123']), '/tables/123');
+  assert.equal(lookupFor('createStoryForRecord', ['123']), '/records/123');
+  assert.equal(
+    lookupFor('updateCommandTicket', ['123']),
+    '/command/tickets/123',
+  );
+  assert.equal(lookupFor('createCommandTodo', ['123']), '/command/tickets/123');
+  assert.equal(
+    lookupFor('addCommandReleaseTickets', ['123']),
+    '/command/releases/123',
+  );
+  assert.equal(lookupFor('deleteCommandTodo', ['a/b']), '/command/todos/a%2Fb');
+  // Collection creates have no addressed resource to look up.
+  assert.equal(lookupFor('createCommandTicket', []), undefined);
+  assert.equal(lookupFor('createRecord', []), undefined);
+  assert.equal(lookupFor('createTask', []), undefined);
+});
+
+test('Command create is refused in dry-run while a workspace is read-only, and allowed without one', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'asn-readonly-command-'));
+  const readOnlyConfig = join(directory, 'readonly.json');
+  const openConfig = join(directory, 'open.json');
+  await writeFile(
+    readOnlyConfig,
+    JSON.stringify({ workspaces: [{ gid: '111111', readOnly: true }] }),
+  );
+  await writeFile(openConfig, JSON.stringify({}));
+  const run = (config: string) =>
+    spawnSync(
+      process.execPath,
+      [
+        '--import',
+        'tsx',
+        'src/main.ts',
+        '--dry-run',
+        '--guard-workspace',
+        '222222',
+        '--config',
+        config,
+        'command-tickets',
+        'create-command-ticket',
+        '--field',
+        'name=Ship it',
+        '--field',
+        'teamspace=1201234567890',
+      ],
+      {
+        cwd: root,
+        encoding: 'utf8',
+        env: { ...process.env, ASANA_PAT: 'safe-generated-test-token' },
+      },
+    );
+  try {
+    const blocked = run(readOnlyConfig);
+    assert.equal(blocked.status, 4, blocked.stderr);
+    assert.equal(blocked.stdout, '');
+    assert.equal(JSON.parse(blocked.stderr).error.code, 'READONLY_UNRESOLVED');
+
+    const allowed = run(openConfig);
+    assert.equal(allowed.status, 0, allowed.stderr);
+    const preview = JSON.parse(allowed.stdout);
+    assert.equal(preview.method, 'POST');
+    assert.equal(preview.url, 'https://app.asana.com/api/1.0/command/tickets');
+    assert.deepEqual(preview.body, {
+      data: { name: 'Ship it', teamspace: '1201234567890' },
+    });
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
