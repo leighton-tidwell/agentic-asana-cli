@@ -4,7 +4,7 @@ $ npm run test:api-coverage
 > node --import tsx --test tests/coverage/openapi-coverage.test.ts
 
 OpenAPI command coverage: 311/311 operations (100%)
-✔ every vendored OpenAPI operation has an invocable CLI command (9.2575ms)
+✔ every vendored OpenAPI operation has an invocable CLI command (9.065708ms)
 ℹ tests 1
 ℹ suites 0
 ℹ pass 1
@@ -12,5 +12,5 @@ OpenAPI command coverage: 311/311 operations (100%)
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 83.0575
+ℹ duration_ms 81.197917
 [exit 0]

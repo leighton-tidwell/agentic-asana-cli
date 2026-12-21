@@ -8,7 +8,7 @@ $ npm run docs:build
 > node scripts/generate-commands-doc.mjs && prettier --write docs/site/commands/index.md
 
 wrote 195325 bytes
-docs/site/commands/index.md 1087ms
+docs/site/commands/index.md 1086ms
 
   vitepress v1.6.4
 
@@ -16,15 +16,15 @@ docs/site/commands/index.md 1087ms
 llmstxt »   vitepress-plugin-llms initialized (client build) with workDir: <repo>/docs/site
 llmstxt »   Build started, file collection cleared
 llmstxt »   Processing 5 markdown files from <repo>/docs/site
-llmstxt »   Generating llms.txt...
 llmstxt »   Generating full documentation bundle (llms-full.txt)...
-llmstxt » ✓ Generated llms.txt (~224 tokens, 781 B) with 5 documentation links
-llmstxt » ✓ Generated llms-full.txt (~76.8K tokens, 310 kB) with 5 markdown files
+llmstxt »   Generating llms.txt...
 llmstxt » ✓ Processed index.md
+llmstxt » ✓ Generated llms-full.txt (~76.8K tokens, 310 kB) with 5 markdown files
 llmstxt » ✓ Processed commands.md
 llmstxt » ✓ Processed configuration.md
 llmstxt » ✓ Processed upgrading.md
 llmstxt » ✓ Processed usage.md
+llmstxt » ✓ Generated llms.txt (~224 tokens, 781 B) with 5 documentation links
 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
@@ -38,5 +38,5 @@ llmstxt »   Skipping LLMs docs generation in SSR build
 [32m✓[0m rendering pages...
 - generating sitemap...
 [32m✓[0m generating sitemap...
-build complete in 2.31s.
+build complete in 1.97s.
 [exit 0]

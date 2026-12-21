@@ -60,12 +60,32 @@ function collectionWorkspaceLookupPaths(
     segments.length === 2 &&
     segments[0] === 'command'
   ) {
-    // Asana Command collection creates (`POST /command/tickets`, ...) name
-    // their container through fields this guard cannot yet verify against the
-    // server (a teamspace, a release, a polymorphic parent or target). An
-    // empty lookup set means "must resolve, nothing to resolve from", so the
-    // request fails closed instead of trusting a caller-asserted workspace.
-    return [];
+    // Asana Command collection creates. Releases and teamspaces name their
+    // `workspace` in the body, which the server can confirm, so they resolve
+    // like any other workspace-scoped create (a release's `teamspaces` must
+    // resolve too). The others name their container through fields this
+    // guard cannot yet verify (a polymorphic parent or target, an optional
+    // teamspace). An empty lookup set means "must resolve, nothing to resolve
+    // from", so those fail closed instead of trusting a caller assertion.
+    const data = (spec.body as { data?: Record<string, unknown> } | undefined)
+      ?.data;
+    if (
+      !data ||
+      typeof data !== 'object' ||
+      !['releases', 'teamspaces'].includes(segments[1] ?? '')
+    ) {
+      return [];
+    }
+    const workspaces = referencedGids(data.workspace);
+    if (workspaces.length === 0) return [];
+    return [
+      ...workspaces.map((gid) => [`/workspaces/${encodeURIComponent(gid)}`]),
+      ...(segments[1] === 'releases'
+        ? referencedGids(data.teamspaces, true).map((gid) => [
+            `/command/teamspaces/${encodeURIComponent(gid)}`,
+          ])
+        : []),
+    ];
   }
   if (
     spec.method.toUpperCase() !== 'POST' ||
@@ -399,7 +419,11 @@ export class AsanaClient {
         if (workspace?.gid) return workspace.gid;
         const parent = payload.data?.parent;
         if (parent?.gid && parent.resource_type) {
-          const collection = `${parent.resource_type.replace(/y$/, 'ie')}s`;
+          // Command parents report `command_teamspace`, `command_release`
+          // or `command_ticket`; their collections live under `/command/`.
+          const collection = `${parent.resource_type
+            .replace(/^command_/, 'command/')
+            .replace(/y$/, 'ie')}s`;
           return this.resolveWorkspace(
             `/${collection}/${encodeURIComponent(parent.gid)}`,
             depth + 1,

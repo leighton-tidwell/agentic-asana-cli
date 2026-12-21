@@ -1,0 +1,21 @@
+Review findings and what was done (see the pull request "Review" section)
+
+Change Reviewer (bugs)
+  FIXED   Medium  src/transport.ts  Command membership parent built /command_teamspaces/<gid>;
+                  PUT/DELETE /command/memberships/<gid> was refused in a writable workspace.
+                  Now /command/teamspaces|releases|tickets/<gid>. Test: "Command membership mutations
+                  resolve through their Command parent under /command/".
+  FIXED   Medium  src/transport.ts  POST /command/releases and /command/teamspaces were refused although
+                  their body names a workspace the server can confirm. Now resolved through it.
+                  Test: "Command release and teamspace creates resolve the body workspace ...".
+  NOTED   Low     DELETE /command/labels/<gid>: the spec documents no GET, so the owner lookup may fail.
+                  Fails closed. Not changed.
+  NOTED   Low     notifications markRead/markUnread: always refused under read-only config. Fails closed,
+                  documented in the changelog. Not changed.
+
+Security Reviewer
+  FIXED   High    src/guard.ts  Batch sub-requests were allowed on their own data.workspace value.
+                  Present on main before this change. Now a batch mutation under read-only config is
+                  always refused. Test: "batch never takes a caller-written workspace as permission".
+  FIXED   Low     spec-watch.yml  checkout now uses persist-credentials: false.
+  REJECTED Low    '.' and '..' as path ids: no bypass shown, present on main, outside this change.
