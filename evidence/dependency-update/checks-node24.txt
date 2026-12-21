@@ -1,0 +1,106 @@
+node v24.18.0 / npm 11.16.0
+
+$ npm ci
+npm warn allow-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn allow-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn allow-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn allow-scripts   esbuild@0.21.5 (postinstall: node install.js)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+=> exit 0
+
+$ npm run lint
+
+> @agentic-asana/asn@0.1.5 lint
+> biome lint --error-on-warnings src tests codegen scripts/*.ts
+
+Checked 32 files in 15ms. No fixes applied.
+=> exit 0
+
+$ npm run format:check
+
+> @agentic-asana/asn@0.1.5 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+=> exit 0
+
+$ npm test
+✔ workspace cache restricts an existing file and creates a private parent directory (16.89075ms)
+ℹ tests 157
+ℹ suites 0
+ℹ pass 157
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3192.303791
+=> exit 0
+
+$ npm run build
+
+> @agentic-asana/asn@0.1.5 build
+> tsc -p tsconfig.json
+
+=> exit 0
+
+$ npm run test:api-coverage
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.951834
+=> exit 0
+
+$ npm run test:packaging
+
+> @agentic-asana/asn@0.1.5 test:packaging
+> node scripts/validate-packaging.mjs
+
+Packaging valid: asana-cli@0.1.5, 3 skills
+=> exit 0
+
+$ npm run docs:build
+[32m✓[0m building client + server bundles...
+- rendering pages...
+[32m✓[0m rendering pages...
+- generating sitemap...
+[32m✓[0m generating sitemap...
+build complete in 1.72s.
+=> exit 0
+
+$ npm pack --pack-destination <tmp>/pack
+npm notice unpacked size: 588.0 kB
+npm notice shasum: bf1a252dea20efb2f15488b999840b63db5973ac
+npm notice integrity: sha512-GmCHRjQBGDIua[...]ne4r11qo7t+Ow==
+npm notice total files: 43
+npm notice
+agentic-asana-asn-0.1.5.tgz
+=> exit 0
+
+$ npm install --prefix <tmp>/install --global <tmp>/pack/agentic-asana-asn-0.1.5.tgz
+
+added 2 packages in 145ms
+=> exit 0
+
+$ asn --version (packed install)
+0.1.5
+=> exit 0
+
+$ asn --help | head -8
+Usage: asn [options] [command]
+
+Agent-first Asana CLI
+
+Options:
+  -V, --version                    output the version number
+  --token <pat>                    PAT fallback (prefer ASANA_PAT)
+  --config <path>                  config file path (default:
+
+$ asn --dry-run tasks create-task --field name=demo
+{"method":"POST","url":"https://app.asana.com/api/1.0/tasks","headers":{"Authorization":"Bearer ***","Content-Type":"application/json"},"body":{"data":{"name":"demo"}}}
+=> exit 0
+
+OVERALL rc=0

@@ -1,0 +1,9 @@
+# asn output on main (19439c4) vs this branch, 17 commands (help, schema, errors, dry-run).
+# Only difference: commander 15 lists the excess arguments in its 'too many arguments' error.
+
+$ diff probe-main.txt probe-branch.txt
+254c254
+< error: too many arguments for 'get-task'. Expected 1 argument but got 3.
+---
+> error: too many arguments for 'get-task'. Expected 1 argument but got 3: 123, extra1, extra2.
+=> diff exit 1

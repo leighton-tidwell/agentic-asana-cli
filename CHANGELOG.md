@@ -7,6 +7,8 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 ### Changed
 
 - **Node.js 22.12 or newer is now required (was 20).** All dependencies were updated to their latest stable releases; `commander` 15 is ESM-only and requires Node.js `>=22.12.0`, so `engines.node` and the CI matrix (now Node 22, 24 and 26) moved with it. Node.js 20 reached end of life in April 2026.
+- **Linting moved from ESLint to Biome** (`npm run lint` now runs `biome lint --error-on-warnings`). Formatting stays on Prettier. TypeScript moved from 5.9 to 7.1.
+- **GitHub Actions updated to their latest releases**, every one pinned to a full commit SHA, including the two Pages actions that were on floating tags.
 
 ### Fixed
 
