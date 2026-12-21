@@ -141,9 +141,15 @@ export function buildRequest(
     .filter((gid, index, gids) => gids.indexOf(gid) === index);
   const pathWithoutQuery = path.split('?')[0] ?? path;
   const resourceSegments = pathWithoutQuery.split('/').filter(Boolean);
+  // Asana Command resources live one level deeper (`/command/tickets/{gid}`),
+  // so the owning resource is the first three segments, not the first two. A
+  // bare `/command/<collection>` create has no resource to look up; the
+  // transport fails it closed under read-only protection.
+  const resourceDepth = resourceSegments[0] === 'command' ? 3 : 2;
   const workspaceLookupPath =
-    resourceSegments.length >= 2 && resourceSegments[0] !== 'workspaces'
-      ? `/${resourceSegments[0]}/${resourceSegments[1]}`
+    resourceSegments.length >= resourceDepth &&
+    resourceSegments[0] !== 'workspaces'
+      ? `/${resourceSegments.slice(0, resourceDepth).join('/')}`
       : undefined;
 
   return {

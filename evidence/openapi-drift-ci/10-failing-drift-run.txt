@@ -1,0 +1,14 @@
+Run 49470124691, workflow 'Asana OpenAPI drift', job 'update', step 'Open drift pull request' (default branch, before this change)
+https://github.com/leighton-tidwell/agentic-asana-cli/actions/runs/49470124691
+
+34:2026-12-15T05:20:03.4963701Z Download action repository 'peter-evans/create-pull-request@38e0b6e68b4c852a5500a94740f0e535e0d7ba54' (SHA:38e0b6e68b4c852a5500a94740f0e535e0d7ba54)
+162:2026-12-15T05:20:52.9447774Z Generated 311 Asana API commands.
+184:2026-12-15T05:20:53.3437053Z ##[group]Run peter-evans/create-pull-request@38e0b6e68b4c852a5500a94740f0e535e0d7ba54
+216:2026-12-15T05:20:53.4702021Z Pull request branch target repository set to leighton-tidwell/agentic-asana-cli
+226:2026-12-15T05:20:53.6672024Z Pull request branch to create or update set to 'automation/asana-openapi-drift'
+666:2026-12-15T05:20:54.2100916Z Pull request branch 'automation/asana-openapi-drift' already exists as remote branch 'origin/automation/asana-openapi-drift'
+697:2026-12-15T05:20:55.9906378Z Attempting creation of pull request
+698:2026-12-15T05:20:56.5781624Z A pull request already exists for leighton-tidwell:automation/asana-openapi-drift
+700:2026-12-15T05:20:56.8031910Z Attempting update of pull request
+701:2026-12-15T05:20:56.8050644Z ##[error]Cannot read properties of undefined (reading 'number')
+727:2026-12-15T05:20:57.0714210Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, peter-evans/create-pull-request@38e0b6e68b4c852a5500a94740f0e535e0d7ba54. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

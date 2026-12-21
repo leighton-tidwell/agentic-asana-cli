@@ -1,0 +1,22 @@
+$ gh run list --workflow spec-watch.yml --limit 8
+2026-12-15T05:19:58Z	schedule	failure	49470124691
+2026-12-07T21:57:52Z	schedule	failure	47928762160
+2026-11-30T21:30:12Z	schedule	failure	46517399688
+2026-11-23T20:19:36Z	schedule	failure	45258212476
+2026-11-16T18:40:01Z	schedule	failure	43931215020
+2026-11-09T18:54:41Z	schedule	failure	42678273147
+2026-11-02T18:30:34Z	schedule	failure	41501237673
+2026-10-26T15:16:24Z	schedule	failure	40347688959
+
+$ gh run list --workflow ci.yml --branch main --limit 5
+2026-08-19T05:22:59Z	success	32219208338
+2026-08-19T01:00:30Z	success	32203367970
+2026-08-19T00:56:27Z	success	32203117541
+2026-08-19T00:19:22Z	success	32200790371
+2026-08-18T18:34:21Z	success	32171749815
+
+$ gh pr checks 8
+no checks reported on the 'automation/asana-openapi-drift' branch
+2026-12-15T05:21:01Z	CI	completed	action_required	49470273956
+2026-12-07T21:59:02Z	CI	completed	action_required	47928975075
+2026-11-30T21:31:19Z	CI	completed	action_required	46517604613

@@ -1,0 +1,7 @@
+$ npm run test:packaging
+
+> @agentic-asana/asn@0.1.5 test:packaging
+> node scripts/validate-packaging.mjs
+
+Packaging valid: asana-cli@0.1.5, 3 skills
+[exit 0]

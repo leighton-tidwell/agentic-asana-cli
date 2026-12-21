@@ -1,0 +1,77 @@
+Generated catalog: 249 -> 311 commands
+
+Removed (0):
+
+Added (62):
+  command-coding-agent-sessions create-command-coding-agent-session  [POST /command/coding_agent_sessions]
+  command-coding-agent-sessions get-command-coding-agent-session  [GET /command/coding_agent_sessions/{session_gid}]
+  command-coding-agent-sessions get-command-coding-agents  [GET /command/coding_agents]
+  command-labels create-command-label  [POST /command/labels]
+  command-labels delete-command-label  [DELETE /command/labels/{label_gid}]
+  command-memberships create-command-membership  [POST /command/memberships]
+  command-memberships delete-command-membership  [DELETE /command/memberships/{membership_gid}]
+  command-memberships get-command-membership  [GET /command/memberships/{membership_gid}]
+  command-memberships get-command-memberships  [GET /command/memberships]
+  command-memberships update-command-membership  [PUT /command/memberships/{membership_gid}]
+  command-releases add-command-release-dependencies  [POST /command/releases/{release_gid}/dependencies/add]
+  command-releases add-command-release-dependents  [POST /command/releases/{release_gid}/dependents/add]
+  command-releases add-command-release-teamspaces  [POST /command/releases/{release_gid}/teamspaces/add]
+  command-releases add-command-release-tickets  [POST /command/releases/{release_gid}/tickets/add]
+  command-releases create-command-release  [POST /command/releases]
+  command-releases delete-command-release  [DELETE /command/releases/{release_gid}]
+  command-releases get-command-release  [GET /command/releases/{release_gid}]
+  command-releases get-command-release-tickets  [GET /command/releases/{release_gid}/tickets]
+  command-releases get-command-releases  [GET /command/releases]
+  command-releases remove-command-release-dependencies  [POST /command/releases/{release_gid}/dependencies/remove]
+  command-releases remove-command-release-dependents  [POST /command/releases/{release_gid}/dependents/remove]
+  command-releases remove-command-release-teamspaces  [POST /command/releases/{release_gid}/teamspaces/remove]
+  command-releases remove-command-release-tickets  [POST /command/releases/{release_gid}/tickets/remove]
+  command-releases update-command-release  [PUT /command/releases/{release_gid}]
+  command-teamspaces create-command-teamspace  [POST /command/teamspaces]
+  command-teamspaces delete-command-teamspace  [DELETE /command/teamspaces/{teamspace_gid}]
+  command-teamspaces get-command-teamspace  [GET /command/teamspaces/{teamspace_gid}]
+  command-teamspaces get-command-teamspace-tickets  [GET /command/teamspaces/{teamspace_gid}/tickets]
+  command-teamspaces get-command-teamspaces  [GET /command/teamspaces]
+  command-teamspaces update-command-teamspace  [PUT /command/teamspaces/{teamspace_gid}]
+  command-tickets add-command-ticket-labels  [POST /command/tickets/{ticket_gid}/labels/add]
+  command-tickets create-command-ticket  [POST /command/tickets]
+  command-tickets delete-command-ticket  [DELETE /command/tickets/{ticket_gid}]
+  command-tickets get-command-ticket  [GET /command/tickets/{ticket_gid}]
+  command-tickets remove-command-ticket-labels  [POST /command/tickets/{ticket_gid}/labels/remove]
+  command-tickets update-command-ticket  [PUT /command/tickets/{ticket_gid}]
+  command-to-dos create-command-todo  [POST /command/tickets/{ticket_gid}/todos]
+  command-to-dos delete-command-todo  [DELETE /command/todos/{todo_gid}]
+  command-to-dos get-command-todo  [GET /command/todos/{todo_gid}]
+  command-to-dos update-command-todo  [PUT /command/todos/{todo_gid}]
+  notifications get-notifications-for-user  [GET /users/{user_gid}/notifications]
+  notifications mark-notifications-read-for-user  [POST /users/{user_gid}/notifications/markRead]
+  notifications mark-notifications-unread-for-user  [POST /users/{user_gid}/notifications/markUnread]
+  projects rollup-project  [POST /projects/{project_gid}/rollup]
+  records create-record  [POST /records]
+  records delete-record  [DELETE /records/{record_gid}]
+  records get-record  [GET /records/{record_gid}]
+  records get-records-for-table  [GET /tables/{table_gid}/records]
+  records search-records-for-workspace  [GET /workspaces/{workspace_gid}/records/search]
+  records update-record  [PUT /records/{record_gid}]
+  stories create-story-for-record  [POST /records/{record_gid}/stories]
+  stories get-stories-for-record  [GET /records/{record_gid}/stories]
+  tables add-custom-field-setting-for-table  [POST /tables/{table_gid}/addCustomFieldSetting]
+  tables create-table  [POST /tables]
+  tables delete-table  [DELETE /tables/{table_gid}]
+  tables get-custom-field-settings-for-table  [GET /tables/{table_gid}/custom_field_settings]
+  tables get-custom-field-settings-for-table-legacy  [GET /tables/{table_gid}/getCustomFieldSettings]
+  tables get-table  [GET /tables/{table_gid}]
+  tables get-tables-for-workspace  [GET /workspaces/{workspace_gid}/tables]
+  tables remove-custom-field-setting-for-table  [POST /tables/{table_gid}/removeCustomFieldSetting]
+  tables update-table  [PUT /tables/{table_gid}]
+  tasks rollup-task  [POST /tasks/{task_gid}/rollup]
+
+Changed existing commands (parameters, pagination):
+  projects search-projects-for-workspace: +query:limit
+  roles get-roles: query:workspace required false -> true
+  status-updates create-status-for-object: -query:limit, -query:offset, paginated true -> false
+  stories get-stories-for-goal: +query:created_after, +query:resource_subtype, +query:sort_ascending
+  stories get-stories-for-task: +query:created_after, +query:resource_subtype, +query:sort_ascending
+  tasks search-tasks-for-workspace: +query:limit
+  time-tracking-entries get-time-tracking-entries: +query:assignee
+  time-tracking-entries get-time-tracking-entries-for-task: +query:entered_on_end_date, +query:entered_on_start_date

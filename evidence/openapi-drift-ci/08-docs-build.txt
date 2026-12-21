@@ -1,0 +1,42 @@
+$ npm run docs:build
+
+> @agentic-asana/asn@0.1.5 docs:build
+> npm run docs:generate-commands && vitepress build docs/site
+
+
+> @agentic-asana/asn@0.1.5 docs:generate-commands
+> node scripts/generate-commands-doc.mjs && prettier --write docs/site/commands/index.md
+
+wrote 195325 bytes
+docs/site/commands/index.md 1086ms
+
+  vitepress v1.6.4
+
+- building client + server bundles...
+llmstxt »   vitepress-plugin-llms initialized (client build) with workDir: <repo>/docs/site
+llmstxt »   Build started, file collection cleared
+llmstxt »   Processing 5 markdown files from <repo>/docs/site
+llmstxt »   Generating full documentation bundle (llms-full.txt)...
+llmstxt »   Generating llms.txt...
+llmstxt » ✓ Processed index.md
+llmstxt » ✓ Generated llms-full.txt (~76.8K tokens, 310 kB) with 5 markdown files
+llmstxt » ✓ Processed commands.md
+llmstxt » ✓ Processed configuration.md
+llmstxt » ✓ Processed upgrading.md
+llmstxt » ✓ Processed usage.md
+llmstxt » ✓ Generated llms.txt (~224 tokens, 781 B) with 5 documentation links
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+llmstxt »   vitepress-plugin-llms initialized (SSR build) with workDir: <repo>/docs/site
+llmstxt »   Build started, file collection cleared
+llmstxt »   Skipping LLMs docs generation in SSR build
+[32m✓[0m building client + server bundles...
+- rendering pages...
+[32m✓[0m rendering pages...
+- generating sitemap...
+[32m✓[0m generating sitemap...
+build complete in 1.97s.
+[exit 0]
