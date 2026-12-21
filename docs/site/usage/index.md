@@ -62,7 +62,7 @@ workspace gids or mark any of them read-only.
 
 ## Discover commands instead of guessing flags
 
-`asn` exposes 249 commands generated directly from the pinned Asana OpenAPI spec, plus a
+`asn` exposes 311 commands generated directly from the pinned Asana OpenAPI spec, plus a
 handful of built-in commands (auth, workspace discovery, streaming attachments). Rather than
 memorizing flags, ask the CLI:
 

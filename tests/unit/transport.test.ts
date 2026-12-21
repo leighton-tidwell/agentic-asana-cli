@@ -426,7 +426,11 @@ test('caller fields never upgrade an unresolved manifest collection create to se
         !['/batch', '/webhooks', '/workspaces'].includes(entry.path),
     )
     .map((entry) => entry.path);
-  assert.equal(paths.length, 19);
+  // Tripwire: a new collection create must be reviewed against the
+  // ownership fields the read-only guard resolves before this count moves.
+  // 21 = the 19 known creates plus `/records` (owned by its `table`) and
+  // `/tables` (owned by its `workspace`).
+  assert.equal(paths.length, 21);
 
   for (const path of paths) {
     for (const assertion of [undefined, '222222', 'invalid']) {
@@ -1916,4 +1920,205 @@ test('a resource whose declared link is absent from the response exits READONLY_
     },
   );
   assert.deepEqual(calls, ['GET']);
+});
+
+test('record creation resolves table ownership and ignores a bogus workspace assertion', async () => {
+  for (const { data, assertion, outcome } of [
+    { data: { table: 'rw-table' }, outcome: 'sent' },
+    { data: { table: 'ro-table' }, outcome: 'READONLY_BLOCKED' },
+    {
+      data: { table: 'ro-table', workspace: '222222' },
+      assertion: '222222',
+      outcome: 'READONLY_BLOCKED',
+    },
+    {
+      data: { table: 'unknown-table', workspace: '222222' },
+      assertion: '222222',
+      outcome: 'READONLY_UNRESOLVED',
+    },
+    { data: { name: 'no table' }, outcome: 'READONLY_UNRESOLVED' },
+  ] as Array<{
+    data: Record<string, string>;
+    assertion?: string;
+    outcome: string;
+  }>) {
+    const calls: Array<{ method: string; pathname: string }> = [];
+    const client = new transportModule.AsanaClient({
+      token: 'safe-test-token',
+      workspaces: [
+        { gid: '111111', readOnly: true },
+        { gid: '222222', readOnly: false },
+      ],
+      fetch: async (input: string | URL | Request, init?: RequestInit) => {
+        const method = init?.method ?? 'GET';
+        const pathname = new URL(String(input)).pathname.replace(
+          '/api/1.0',
+          '',
+        );
+        calls.push({ method, pathname });
+        if (method === 'POST')
+          return Response.json({ data: { gid: 'created' } });
+        if (pathname === '/tables/rw-table')
+          return Response.json({ data: { workspace: { gid: '222222' } } });
+        if (pathname === '/tables/ro-table')
+          return Response.json({ data: { workspace: { gid: '111111' } } });
+        if (pathname === '/workspaces/222222')
+          return Response.json({ data: { gid: '222222' } });
+        return Response.json({ data: {} }, { status: 404 });
+      },
+    });
+    const request = {
+      method: 'POST',
+      path: '/records',
+      ...(assertion ? { workspaceGids: [assertion] } : {}),
+      body: { data: { name: 'row', ...data } },
+    };
+    const label = JSON.stringify(data);
+
+    if (outcome === 'sent') {
+      await client.request(request);
+      assert.deepEqual(
+        calls.map((call) => `${call.method} ${call.pathname}`),
+        ['GET /tables/rw-table', 'POST /records'],
+        label,
+      );
+    } else {
+      await assert.rejects(client.request(request), (error: unknown) => {
+        assert.equal((error as { code: string }).code, outcome, label);
+        return true;
+      });
+      assert.equal(
+        calls.some((call) => call.method === 'POST'),
+        false,
+        label,
+      );
+    }
+  }
+});
+
+test('Command collection creates fail closed even when the server confirms an asserted writable workspace', async () => {
+  const manifest = JSON.parse(
+    await readFile(new URL('../../gen/manifest.json', import.meta.url), 'utf8'),
+  ) as { commands: Array<{ method: string; path: string }> };
+  const paths = manifest.commands
+    .filter((entry) => {
+      const segments = entry.path.split('/').filter(Boolean);
+      return (
+        entry.method === 'POST' &&
+        segments.length === 2 &&
+        segments[0] === 'command'
+      );
+    })
+    .map((entry) => entry.path);
+  // Tripwire: teach the guard how to verify a Command create's container
+  // before removing it from this fail-closed set.
+  assert.deepEqual(paths.sort(), [
+    '/command/coding_agent_sessions',
+    '/command/labels',
+    '/command/memberships',
+    '/command/releases',
+    '/command/teamspaces',
+    '/command/tickets',
+  ]);
+
+  for (const path of paths) {
+    for (const assertion of [undefined, '222222']) {
+      const methods: string[] = [];
+      const client = new transportModule.AsanaClient({
+        token: 'safe-test-token',
+        workspaces: [
+          { gid: '111111', readOnly: true },
+          { gid: '222222', readOnly: false },
+        ],
+        // Every lookup "confirms" the writable workspace: the create must
+        // still be refused because nothing ties it to that workspace.
+        fetch: async (_input: string | URL | Request, init?: RequestInit) => {
+          const method = init?.method ?? 'GET';
+          methods.push(method);
+          return method === 'GET'
+            ? Response.json({
+                data: { gid: '222222', workspace: { gid: '222222' } },
+              })
+            : Response.json({ data: { gid: 'created' } });
+        },
+      });
+      const request = {
+        method: 'POST',
+        path,
+        ...(assertion ? { workspaceGids: [assertion] } : {}),
+        body: {
+          data: {
+            name: 'x',
+            workspace: '222222',
+            teamspace: 'ro-teamspace',
+            parent: 'ro-teamspace',
+            target: 'ro-ticket',
+          },
+        },
+      };
+      await assert.rejects(client.request(request), (error: unknown) => {
+        assert.equal((error as { code: string }).code, 'READONLY_UNRESOLVED');
+        return true;
+      });
+      assert.throws(
+        () => client.assertAllowed(request),
+        (error: unknown) =>
+          (error as { code: string }).code === 'READONLY_UNRESOLVED',
+      );
+      assert.equal(methods.includes('POST'), false, path);
+    }
+  }
+});
+
+test('Command resource mutations follow the server-reported workspace of the addressed resource', async () => {
+  for (const { workspace, outcome } of [
+    { workspace: '222222', outcome: 'sent' },
+    { workspace: '111111', outcome: 'READONLY_BLOCKED' },
+    { workspace: undefined, outcome: 'READONLY_UNRESOLVED' },
+  ]) {
+    const calls: string[] = [];
+    const client = new transportModule.AsanaClient({
+      token: 'safe-test-token',
+      workspaces: [
+        { gid: '111111', readOnly: true },
+        { gid: '222222', readOnly: false },
+      ],
+      fetch: async (input: string | URL | Request, init?: RequestInit) => {
+        const method = init?.method ?? 'GET';
+        const pathname = new URL(String(input)).pathname.replace(
+          '/api/1.0',
+          '',
+        );
+        calls.push(`${method} ${pathname}`);
+        if (method !== 'GET') return Response.json({ data: { gid: 'tkt-1' } });
+        return Response.json({
+          data: {
+            gid: 'tkt-1',
+            ...(workspace ? { workspace: { gid: workspace } } : {}),
+          },
+        });
+      },
+    });
+    const request = {
+      method: 'PUT',
+      path: '/command/tickets/tkt-1',
+      workspaceGids: ['222222'],
+      workspaceLookupPath: '/command/tickets/tkt-1',
+      body: { data: { name: 'renamed' } },
+    };
+
+    if (outcome === 'sent') {
+      await client.request(request);
+      assert.deepEqual(calls, [
+        'GET /command/tickets/tkt-1',
+        'PUT /command/tickets/tkt-1',
+      ]);
+    } else {
+      await assert.rejects(client.request(request), (error: unknown) => {
+        assert.equal((error as { code: string }).code, outcome);
+        return true;
+      });
+      assert.deepEqual(calls, ['GET /command/tickets/tkt-1']);
+    }
+  }
 });

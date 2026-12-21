@@ -1,0 +1,21 @@
+$ git apply -R <src changes>; npm test   (tests kept, src/dispatch.ts and src/transport.ts reverted)
+✖ read-only guard looks up the addressed resource, including nested Command resources (3.087083ms)
+✔ cyclic parent chain settles as READONLY_UNRESOLVED instead of hanging (0.301542ms)
+✔ batch with an unexpected body shape fails closed before fetch (0.056459ms)
+✔ a resource whose declared link is absent from the response exits READONLY_UNRESOLVED with zero mutating fetches (0.076333ms)
+✖ record creation resolves table ownership and ignores a bogus workspace assertion (0.161041ms)
+✖ Command collection creates fail closed even when the server confirms an asserted writable workspace (22.602709ms)
+ℹ tests 162
+ℹ pass 159
+ℹ fail 3
+✖ failing tests:
+✖ read-only guard looks up the addressed resource, including nested Command resources (3.087083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+    actual: '/command/tickets',
+    expected: '/command/tickets/123',
+✖ record creation resolves table ownership and ignores a bogus workspace assertion (0.161041ms)
+    code: 'READONLY_UNRESOLVED',
+✖ Command collection creates fail closed even when the server confirms an asserted writable workspace (22.602709ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+    actual: undefined,

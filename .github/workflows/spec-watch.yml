@@ -27,16 +27,44 @@ jobs:
         run: |
           npm run spec:update
           npm run codegen
+          npm run docs:generate-commands
+      # Same gates as the CI workflow, run against the refreshed tree. The
+      # outcome is recorded instead of stopping the job so a human still gets
+      # the regenerated diff as a pull request when the new specification
+      # needs code changes; the last step then fails the run.
+      - name: Verify refreshed tree
+        id: verify
+        continue-on-error: true
+        run: |
+          npm run lint
+          npm run format:check
+          npm test
+          npm run build
           npm run test:api-coverage
+          npm run test:packaging
       - name: Open drift pull request
-        uses: peter-evans/create-pull-request@38e0b6e68b4c852a5500a94740f0e535e0d7ba54 # v7
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           branch: automation/asana-openapi-drift
           delete-branch: true
+          add-paths: |
+            spec/asana_oas.yaml
+            spec/SPEC_SHA
+            gen/manifest.json
+            docs/site/commands/index.md
           commit-message: 'chore: sync Asana OpenAPI specification'
           title: 'chore: sync Asana OpenAPI specification'
           body: |
             Automated weekly refresh of Asana's official OpenAPI specification.
 
             Review the operation coverage count and generated manifest diff before merging.
+
+            Checks on this exact diff in the drift job: **${{ steps.verify.outcome }}** (${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}). GitHub does not start the CI workflow on pull requests opened by the Actions bot until a maintainer approves the run, so that job is the record.
+
+            A failure means the new specification needs a code or test change before this can merge, for example a new collection create the read-only guard must learn, or the pinned operation counts.
           labels: dependencies,openapi
+      - name: Fail when the refreshed tree did not verify
+        if: steps.verify.outcome == 'failure'
+        run: |
+          echo "::error::The refreshed Asana specification failed lint, tests, build or packaging. See the 'Verify refreshed tree' step."
+          exit 1

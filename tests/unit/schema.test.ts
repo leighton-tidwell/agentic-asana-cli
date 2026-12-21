@@ -28,8 +28,8 @@ test('schema and --json-help emit the complete machine-readable catalog', () => 
       mutates: boolean;
     }>;
   };
-  assert.equal(schema.operations, 249);
-  assert.equal(schema.commands.length, 249);
+  assert.equal(schema.operations, 311);
+  assert.equal(schema.commands.length, 311);
   const createTask = schema.commands.find(
     (entry) => entry.command.join(' ') === 'tasks create-task',
   );

@@ -56,6 +56,18 @@ function collectionWorkspaceLookupPaths(
 ): string[][] | undefined {
   const segments = spec.path.split('?')[0]?.split('/').filter(Boolean) ?? [];
   if (
+    spec.method.toUpperCase() === 'POST' &&
+    segments.length === 2 &&
+    segments[0] === 'command'
+  ) {
+    // Asana Command collection creates (`POST /command/tickets`, ...) name
+    // their container through fields this guard cannot yet verify against the
+    // server (a teamspace, a release, a polymorphic parent or target). An
+    // empty lookup set means "must resolve, nothing to resolve from", so the
+    // request fails closed instead of trusting a caller-asserted workspace.
+    return [];
+  }
+  if (
     spec.method.toUpperCase() !== 'POST' ||
     segments.length !== 1 ||
     ['batch', 'webhooks', 'workspaces'].includes(segments[0] ?? '')
@@ -86,6 +98,7 @@ function collectionWorkspaceLookupPaths(
     ['portfolio', 'portfolios'],
     ['goal', 'goals'],
     ['task', 'tasks'],
+    ['table', 'tables'],
     ['organization', 'workspaces'],
     ['workspace', 'workspaces'],
   ] as const) {
