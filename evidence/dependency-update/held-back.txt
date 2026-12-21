@@ -1,0 +1,16 @@
+No npm package is held below its latest stable release. One GitHub Action is (see the last note).
+
+$ npm outdated
+(no output) => exit 0
+
+Notes
+- vitepress stays on 1.6.4 because that IS the latest stable release; 2.x exists only as a pre-release:
+  $ npm view vitepress dist-tags
+  { latest: '1.6.4', next: '2.0.0-alpha.21' }
+  The 3 remaining `npm audit` findings (esbuild <- vite <- vitepress, docs build only) have no fix in a stable release.
+- typescript: an earlier attempt in this branch stopped at 6.0.3 because typescript-eslint 8.76.0 throws
+  "typescript-eslint does not support TS 7.0." (peer range `typescript >=4.8.4 <6.1.0`).
+  ESLint and typescript-eslint were then replaced by Biome on request, which removed the limit; typescript is on 7.1.2.
+- GitHub Action softprops/action-gh-release is pinned to v3.0.6 (76df9a0d4636bcedaa4271df5a97749b18adabf5), one release
+  behind v3.1.0. v3.1.0 was published on 2026-12-19, one day before this change, and runs in the release job with
+  write permissions. The Security Reviewer found nothing malicious in it and recommended waiting before adopting it.

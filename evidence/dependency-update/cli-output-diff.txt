@@ -1,0 +1,10 @@
+# asn output on main (b272b4f) vs this branch, 17 commands (help, schema, errors, dry-run).
+# After the excess-arguments fix the output is identical.
+
+$ diff probe-main.txt probe-branch.txt
+=> diff exit 0
+
+$ wc -l probe-main.txt probe-branch.txt
+     288 probe-main.txt
+     288 probe-branch.txt
+     576 total

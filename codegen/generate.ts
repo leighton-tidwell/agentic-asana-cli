@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* eslint-disable @typescript-eslint/no-explicit-any -- OpenAPI YAML is validated dynamically. */
+/* biome-ignore-all lint/suspicious/noExplicitAny: OpenAPI YAML is validated dynamically. */
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

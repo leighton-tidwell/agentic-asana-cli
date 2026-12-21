@@ -2,7 +2,7 @@
 name: asana-task-workflows
 description: Run verified task workflows through the asn CLI.
 license: MIT
-compatibility: Requires Node.js 20+, asn, and an Asana PAT.
+compatibility: Requires Node.js 22.12+, asn, and an Asana PAT.
 allowed-tools: Bash(asn:*)
 metadata:
   author: leighton-tidwell

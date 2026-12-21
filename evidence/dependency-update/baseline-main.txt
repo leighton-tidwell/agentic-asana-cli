@@ -1,0 +1,10 @@
+# Baseline on untouched main (19439c4), Node v26.13.0, clean HOME
+npm run lint -> exit 0
+npm run format-check -> exit 0
+npm run build -> exit 0
+npm run test-api-coverage -> exit 0
+npm run test-packaging -> exit 0
+npm run docs-build -> exit 0
+npm test -> exit 0 (ℹ tests 157 ℹ pass 157 ℹ fail 0 )
+
+Note: with the developer's real ~/.config/asn/config.json present, 3 tests in tests/unit/ fail on main too (READONLY_UNRESOLVED), because they read the local read-only workspace config. Not related to this change; all runs here use an empty HOME, as CI does.

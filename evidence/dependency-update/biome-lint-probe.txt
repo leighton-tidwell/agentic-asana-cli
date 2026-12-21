@@ -1,0 +1,15 @@
+# Biome lint really fails on problems (temporary probe file, not committed)
+$ npm run lint   (with src/__probe.ts containing debugger, ==, unused variable)
+src/__probe.ts:2:3 lint/style/useConst  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+src/__probe.ts:2:7 lint/correctness/noUnusedVariables  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+src/__probe.ts:3:3 lint/suspicious/noDebugger  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+src/__probe.ts:4:12 lint/suspicious/noDoubleEquals  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Checked 33 files in 41ms. No fixes applied.
+Found 2 errors.
+Found 2 warnings.
+=> exit 1
+
+$ npm run lint   (probe removed)
+
+Checked 32 files in 10ms. No fixes applied.
+=> exit 0

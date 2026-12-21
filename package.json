@@ -21,7 +21,7 @@
     "gen"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -29,7 +29,7 @@
     "spec:update": "tsx scripts/sync-spec.ts",
     "test": "node --import tsx --test tests/**/*.test.ts",
     "test:api-coverage": "node --import tsx --test tests/coverage/openapi-coverage.test.ts",
-    "lint": "eslint src tests codegen scripts/*.ts",
+    "lint": "biome lint --error-on-warnings src tests codegen scripts/*.ts",
     "format:check": "prettier --check .",
     "test:packaging": "node scripts/validate-packaging.mjs",
     "docs:generate-commands": "node scripts/generate-commands-doc.mjs && prettier --write docs/site/commands/index.md",
@@ -38,18 +38,16 @@
     "docs:preview": "vitepress preview docs/site"
   },
   "dependencies": {
-    "commander": "^14.0.0"
+    "commander": "^15.1.0"
   },
   "devDependencies": {
-    "@eslint/js": "^9.33.0",
-    "@types/node": "^24.3.0",
-    "eslint": "^9.33.0",
-    "prettier": "^3.6.2",
-    "tsx": "^4.20.5",
-    "typescript": "^5.9.2",
-    "typescript-eslint": "^8.40.0",
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
     "vitepress": "^1.6.4",
-    "vitepress-plugin-llms": "^1.13.5",
-    "yaml": "^2.9.0"
+    "vitepress-plugin-llms": "^1.15.0",
+    "yaml": "^2.9.1"
   }
 }

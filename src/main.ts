@@ -81,6 +81,19 @@ export function createProgram(
 ): Command {
   const program = new Command()
     .name('asn')
+    // commander 15 lists the surplus values in its "too many arguments" error.
+    // A token typed as an extra argument would reach stderr unredacted, so the
+    // list is dropped and only the count is reported (as commander 14 did).
+    // Set before any subcommand is created: subcommands inherit it.
+    .configureOutput({
+      outputError: (message, write) =>
+        write(
+          message.replace(
+            /^(error: too many arguments.*? but got \d+): [\s\S]*\.\n$/,
+            '$1.\n',
+          ),
+        ),
+    })
     .description('Agent-first Asana CLI')
     .version(CLI_VERSION)
     .option('--token <pat>', 'PAT fallback (prefer ASANA_PAT)')

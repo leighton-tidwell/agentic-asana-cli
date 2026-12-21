@@ -2,7 +2,7 @@
 
 ## Local setup
 
-Use Node.js 20 or newer and a clean checkout:
+Use Node.js 22.12 or newer and a clean checkout:
 
 ```bash
 npm ci

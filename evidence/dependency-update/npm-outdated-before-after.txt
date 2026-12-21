@@ -1,0 +1,28 @@
+$ npm outdated   (on main @ 19439c4, before)
+Package                Current   Wanted   Latest  Location                            Depended by
+@eslint/js              9.39.5   9.39.5   10.0.1  node_modules/@eslint/js             base
+@types/node            24.13.3  24.19.5  26.6.12  node_modules/@types/node            base
+commander               14.0.3   14.0.3   15.1.0  node_modules/commander              base
+eslint                  9.39.5   9.39.5  10.17.0  node_modules/eslint                 base
+prettier                 3.9.6   3.10.3   3.10.3  node_modules/prettier               base
+tsx                    4.23.12  4.23.16  4.23.16  node_modules/tsx                    base
+typescript               5.9.3    5.9.3    7.1.2  node_modules/typescript             base
+typescript-eslint       8.67.0   8.76.0   8.76.0  node_modules/typescript-eslint      base
+vitepress-plugin-llms   1.13.5   1.15.0   1.15.0  node_modules/vitepress-plugin-llms  base
+yaml                     2.9.0    2.9.1    2.9.1  node_modules/yaml                   base
+
+$ npm outdated   (on this branch, after)
+(no output: nothing outdated) => exit 0
+
+$ npm ls --depth=0
+@agentic-asana/asn@0.1.5 <repo>
++-- @biomejs/biome@2.6.11
++-- @types/node@26.6.12
++-- commander@15.1.0
++-- prettier@3.10.3
++-- tsx@4.23.16
++-- typescript@7.1.2
++-- vitepress-plugin-llms@1.15.0
++-- vitepress@1.6.4
+`-- yaml@2.9.1
+
