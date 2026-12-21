@@ -14,7 +14,7 @@ This project began with a practical need: using Asana for church work across mul
 npm install -g https://github.com/leighton-tidwell/agentic-asana-cli/releases/latest/download/agentic-asana-asn.tgz
 ```
 
-Node.js 20 or newer is required. For a pinned release, replace `latest` with `download/vX.Y.Z`.
+Node.js 22.12 or newer is required. For a pinned release, replace `latest` with `download/vX.Y.Z`.
 
 ## Upgrading
 

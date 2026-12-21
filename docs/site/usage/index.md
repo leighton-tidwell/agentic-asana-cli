@@ -15,7 +15,7 @@ workspaces you've marked read-only are rejected before they're sent.
 npm install -g https://github.com/leighton-tidwell/agentic-asana-cli/releases/latest/download/agentic-asana-asn.tgz
 ```
 
-Node.js 20 or newer is required. To pin a specific release, replace `latest` with
+Node.js 22.12 or newer is required. To pin a specific release, replace `latest` with
 `download/vX.Y.Z` (see the [GitHub releases page](https://github.com/leighton-tidwell/agentic-asana-cli/releases)
 for available versions).
 

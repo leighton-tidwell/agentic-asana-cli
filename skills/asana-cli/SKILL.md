@@ -2,7 +2,7 @@
 name: asana-cli
 description: Drive Asana safely through the agent-first asn CLI.
 license: MIT
-compatibility: Requires Node.js 20+, asn, and an Asana PAT.
+compatibility: Requires Node.js 22.12+, asn, and an Asana PAT.
 allowed-tools: Bash(asn:*)
 metadata:
   author: leighton-tidwell
