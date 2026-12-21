@@ -5,8 +5,8 @@ description: Reference for every asn command, its flags, and arguments, generate
 
 # Commands
 
-`asn` generates 249 invocable commands from the pinned Asana OpenAPI manifest, grouped
-into 49 resources below, plus a handful of built-in commands. Every generated command follows
+`asn` generates 311 invocable commands from the pinned Asana OpenAPI manifest, grouped
+into 59 resources below, plus a handful of built-in commands. Every generated command follows
 the shape `asn <resource> <operation> [path-args] [--options]`. Run `asn schema` at any time to get a
 full machine-readable catalog (JSON) of every command, its parameters, and its request/response
 shapes — this page is the human-readable rendering of that same catalog.
@@ -43,7 +43,7 @@ Every mutating command (`mutates: true` below) accepts a JSON request body two w
 
 ## Built-in commands
 
-Beyond the 249 generated commands below, `asn` ships a small set of
+Beyond the 311 generated commands below, `asn` ships a small set of
 hand-written commands for concerns the OpenAPI spec doesn't model: auth, workspace discovery,
 schema introspection, and streaming file transfer.
 
@@ -110,6 +110,13 @@ asn attachments delete 1234567890123456
 - [audit-log-api](#audit-log-api)
 - [batch-api](#batch-api)
 - [budgets](#budgets)
+- [command-coding-agent-sessions](#command-coding-agent-sessions)
+- [command-labels](#command-labels)
+- [command-memberships](#command-memberships)
+- [command-releases](#command-releases)
+- [command-teamspaces](#command-teamspaces)
+- [command-tickets](#command-tickets)
+- [command-to-dos](#command-to-dos)
 - [custom-field-settings](#custom-field-settings)
 - [custom-fields](#custom-fields)
 - [custom-types](#custom-types)
@@ -119,6 +126,7 @@ asn attachments delete 1234567890123456
 - [goals](#goals)
 - [jobs](#jobs)
 - [memberships](#memberships)
+- [notifications](#notifications)
 - [ooo-entries](#ooo-entries)
 - [organization-exports](#organization-exports)
 - [portfolio-memberships](#portfolio-memberships)
@@ -131,11 +139,13 @@ asn attachments delete 1234567890123456
 - [projects](#projects)
 - [rates](#rates)
 - [reactions](#reactions)
+- [records](#records)
 - [roles](#roles)
 - [rules](#rules)
 - [sections](#sections)
 - [status-updates](#status-updates)
 - [stories](#stories)
+- [tables](#tables)
 - [tags](#tags)
 - [task-templates](#task-templates)
 - [tasks](#tasks)
@@ -572,6 +582,725 @@ any unspecified fields will remain unchanged.
 
 ```bash
 asn budgets update-budget <budget_gid> --field key=value
+```
+
+## command-coding-agent-sessions
+
+### `asn command-coding-agent-sessions create-command-coding-agent-session`
+
+POST `/command/coding_agent_sessions` — **mutates data**
+
+Required scope: command_coding_agent_sessions:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn command-coding-agent-sessions create-command-coding-agent-session --field key=value
+```
+
+### `asn command-coding-agent-sessions get-command-coding-agent-session`
+
+GET `/command/coding_agent_sessions/{session_gid}` — read-only
+
+Required scope: command_coding_agent_sessions:read
+
+| Flag / argument | Location | Required | Type               | Description |
+| --------------- | -------- | -------- | ------------------ | ----------- |
+| `<session_gid>` | path     | yes      | string             |             |
+| `--opt-fields`  | query    | no       | array (repeatable) |             |
+| `--opt-pretty`  | query    | no       | boolean            |             |
+
+```bash
+asn command-coding-agent-sessions get-command-coding-agent-session <session_gid>
+```
+
+### `asn command-coding-agent-sessions get-command-coding-agents`
+
+GET `/command/coding_agents` — read-only, paginated
+
+Required scope: command_coding_agents:read
+
+| Flag / argument | Location | Required | Type               | Description |
+| --------------- | -------- | -------- | ------------------ | ----------- |
+| `--limit`       | query    | no       | integer            |             |
+| `--offset`      | query    | no       | string             |             |
+| `--opt-fields`  | query    | no       | array (repeatable) |             |
+| `--opt-pretty`  | query    | no       | boolean            |             |
+| `--workspace`   | query    | yes      | string             |             |
+
+```bash
+asn command-coding-agent-sessions get-command-coding-agents --workspace <workspace>
+```
+
+## command-labels
+
+### `asn command-labels create-command-label`
+
+POST `/command/labels` — **mutates data**
+
+Required scope: command_labels:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn command-labels create-command-label --field key=value
+```
+
+### `asn command-labels delete-command-label`
+
+DELETE `/command/labels/{label_gid}` — **mutates data**
+
+Required scope: command_labels:delete
+
+| Flag / argument | Location | Required | Type    | Description |
+| --------------- | -------- | -------- | ------- | ----------- |
+| `<label_gid>`   | path     | yes      | string  |             |
+| `--opt-pretty`  | query    | no       | boolean |             |
+| `--teamspace`   | query    | yes      | string  |             |
+
+```bash
+asn command-labels delete-command-label <label_gid> --teamspace <teamspace>
+```
+
+## command-memberships
+
+### `asn command-memberships create-command-membership`
+
+POST `/command/memberships` — **mutates data**
+
+Required scope: command_tickets:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn command-memberships create-command-membership --field key=value
+```
+
+### `asn command-memberships delete-command-membership`
+
+DELETE `/command/memberships/{membership_gid}` — **mutates data**
+
+Required scope: command_tickets:write
+
+| Flag / argument    | Location | Required | Type    | Description |
+| ------------------ | -------- | -------- | ------- | ----------- |
+| `<membership_gid>` | path     | yes      | string  |             |
+| `--opt-pretty`     | query    | no       | boolean |             |
+
+```bash
+asn command-memberships delete-command-membership <membership_gid>
+```
+
+### `asn command-memberships get-command-membership`
+
+GET `/command/memberships/{membership_gid}` — read-only
+
+Required scope: command_tickets:read
+
+| Flag / argument    | Location | Required | Type               | Description |
+| ------------------ | -------- | -------- | ------------------ | ----------- |
+| `<membership_gid>` | path     | yes      | string             |             |
+| `--opt-fields`     | query    | no       | array (repeatable) |             |
+| `--opt-pretty`     | query    | no       | boolean            |             |
+
+```bash
+asn command-memberships get-command-membership <membership_gid>
+```
+
+### `asn command-memberships get-command-memberships`
+
+GET `/command/memberships` — read-only, paginated
+
+Required scope: command_tickets:read
+
+| Flag / argument | Location | Required | Type               | Description |
+| --------------- | -------- | -------- | ------------------ | ----------- |
+| `--limit`       | query    | no       | integer            |             |
+| `--member`      | query    | no       | string             |             |
+| `--offset`      | query    | no       | string             |             |
+| `--opt-fields`  | query    | no       | array (repeatable) |             |
+| `--opt-pretty`  | query    | no       | boolean            |             |
+| `--parent`      | query    | yes      | string             |             |
+
+```bash
+asn command-memberships get-command-memberships --parent <parent>
+```
+
+### `asn command-memberships update-command-membership`
+
+PUT `/command/memberships/{membership_gid}` — **mutates data**
+
+Required scope: command_tickets:write
+
+| Flag / argument    | Location | Required | Type                   | Description                                 |
+| ------------------ | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<membership_gid>` | path     | yes      | string                 |                                             |
+| `--body-json`      | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`          | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`     | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`     | query    | no       | boolean                |                                             |
+
+```bash
+asn command-memberships update-command-membership <membership_gid> --field key=value
+```
+
+## command-releases
+
+### `asn command-releases add-command-release-dependencies`
+
+POST `/command/releases/{release_gid}/dependencies/add` — **mutates data**
+
+Required scope: command_releases:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<release_gid>` | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn command-releases add-command-release-dependencies <release_gid> --field key=value
+```
+
+### `asn command-releases add-command-release-dependents`
+
+POST `/command/releases/{release_gid}/dependents/add` — **mutates data**
+
+Required scope: command_releases:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<release_gid>` | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn command-releases add-command-release-dependents <release_gid> --field key=value
+```
+
+### `asn command-releases add-command-release-teamspaces`
+
+POST `/command/releases/{release_gid}/teamspaces/add` — **mutates data**
+
+Required scope: command_releases:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<release_gid>` | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn command-releases add-command-release-teamspaces <release_gid> --field key=value
+```
+
+### `asn command-releases add-command-release-tickets`
+
+POST `/command/releases/{release_gid}/tickets/add` — **mutates data**
+
+Required scope: command_releases:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<release_gid>` | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn command-releases add-command-release-tickets <release_gid> --field key=value
+```
+
+### `asn command-releases create-command-release`
+
+POST `/command/releases` — **mutates data**
+
+Required scope: command_releases:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn command-releases create-command-release --field key=value
+```
+
+### `asn command-releases delete-command-release`
+
+DELETE `/command/releases/{release_gid}` — **mutates data**
+
+Required scope: command_releases:delete
+
+| Flag / argument | Location | Required | Type    | Description |
+| --------------- | -------- | -------- | ------- | ----------- |
+| `<release_gid>` | path     | yes      | string  |             |
+| `--opt-pretty`  | query    | no       | boolean |             |
+
+```bash
+asn command-releases delete-command-release <release_gid>
+```
+
+### `asn command-releases get-command-release`
+
+GET `/command/releases/{release_gid}` — read-only
+
+Required scope: command_releases:read
+
+| Flag / argument | Location | Required | Type               | Description |
+| --------------- | -------- | -------- | ------------------ | ----------- |
+| `<release_gid>` | path     | yes      | string             |             |
+| `--opt-fields`  | query    | no       | array (repeatable) |             |
+| `--opt-pretty`  | query    | no       | boolean            |             |
+
+```bash
+asn command-releases get-command-release <release_gid>
+```
+
+### `asn command-releases get-command-release-tickets`
+
+GET `/command/releases/{release_gid}/tickets` — read-only, paginated
+
+Required scope: command_tickets:read
+
+| Flag / argument     | Location | Required | Type               | Description |
+| ------------------- | -------- | -------- | ------------------ | ----------- |
+| `<release_gid>`     | path     | yes      | string             |             |
+| `--completed-since` | query    | no       | string             |             |
+| `--limit`           | query    | no       | integer            |             |
+| `--modified-since`  | query    | no       | string             |             |
+| `--offset`          | query    | no       | string             |             |
+| `--opt-fields`      | query    | no       | array (repeatable) |             |
+| `--opt-pretty`      | query    | no       | boolean            |             |
+
+```bash
+asn command-releases get-command-release-tickets <release_gid>
+```
+
+### `asn command-releases get-command-releases`
+
+GET `/command/releases` — read-only, paginated
+
+Required scope: command_releases:read
+
+| Flag / argument | Location | Required | Type               | Description |
+| --------------- | -------- | -------- | ------------------ | ----------- |
+| `--limit`       | query    | no       | integer            |             |
+| `--name`        | query    | no       | string             |             |
+| `--offset`      | query    | no       | string             |             |
+| `--opt-fields`  | query    | no       | array (repeatable) |             |
+| `--opt-pretty`  | query    | no       | boolean            |             |
+| `--teamspace`   | query    | no       | string             |             |
+| `--workspace`   | query    | yes      | string             |             |
+
+```bash
+asn command-releases get-command-releases --workspace <workspace>
+```
+
+### `asn command-releases remove-command-release-dependencies`
+
+POST `/command/releases/{release_gid}/dependencies/remove` — **mutates data**
+
+Required scope: command_releases:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<release_gid>` | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn command-releases remove-command-release-dependencies <release_gid> --field key=value
+```
+
+### `asn command-releases remove-command-release-dependents`
+
+POST `/command/releases/{release_gid}/dependents/remove` — **mutates data**
+
+Required scope: command_releases:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<release_gid>` | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn command-releases remove-command-release-dependents <release_gid> --field key=value
+```
+
+### `asn command-releases remove-command-release-teamspaces`
+
+POST `/command/releases/{release_gid}/teamspaces/remove` — **mutates data**
+
+Required scope: command_releases:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<release_gid>` | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn command-releases remove-command-release-teamspaces <release_gid> --field key=value
+```
+
+### `asn command-releases remove-command-release-tickets`
+
+POST `/command/releases/{release_gid}/tickets/remove` — **mutates data**
+
+Required scope: command_releases:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<release_gid>` | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn command-releases remove-command-release-tickets <release_gid> --field key=value
+```
+
+### `asn command-releases update-command-release`
+
+PUT `/command/releases/{release_gid}` — **mutates data**
+
+Required scope: command_releases:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<release_gid>` | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn command-releases update-command-release <release_gid> --field key=value
+```
+
+## command-teamspaces
+
+### `asn command-teamspaces create-command-teamspace`
+
+POST `/command/teamspaces` — **mutates data**
+
+Required scope: command_teamspaces:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn command-teamspaces create-command-teamspace --field key=value
+```
+
+### `asn command-teamspaces delete-command-teamspace`
+
+DELETE `/command/teamspaces/{teamspace_gid}` — **mutates data**
+
+Required scope: command_teamspaces:delete
+
+| Flag / argument   | Location | Required | Type    | Description |
+| ----------------- | -------- | -------- | ------- | ----------- |
+| `<teamspace_gid>` | path     | yes      | string  |             |
+| `--opt-pretty`    | query    | no       | boolean |             |
+
+```bash
+asn command-teamspaces delete-command-teamspace <teamspace_gid>
+```
+
+### `asn command-teamspaces get-command-teamspace`
+
+GET `/command/teamspaces/{teamspace_gid}` — read-only
+
+Required scope: command_teamspaces:read
+
+| Flag / argument   | Location | Required | Type               | Description |
+| ----------------- | -------- | -------- | ------------------ | ----------- |
+| `<teamspace_gid>` | path     | yes      | string             |             |
+| `--opt-fields`    | query    | no       | array (repeatable) |             |
+| `--opt-pretty`    | query    | no       | boolean            |             |
+
+```bash
+asn command-teamspaces get-command-teamspace <teamspace_gid>
+```
+
+### `asn command-teamspaces get-command-teamspace-tickets`
+
+GET `/command/teamspaces/{teamspace_gid}/tickets` — read-only, paginated
+
+Required scope: command_tickets:read
+
+| Flag / argument     | Location | Required | Type               | Description |
+| ------------------- | -------- | -------- | ------------------ | ----------- |
+| `<teamspace_gid>`   | path     | yes      | string             |             |
+| `--assignee`        | query    | no       | string             |             |
+| `--completed-since` | query    | no       | string             |             |
+| `--is-completed`    | query    | no       | boolean            |             |
+| `--labels`          | query    | no       | string             |             |
+| `--limit`           | query    | no       | integer            |             |
+| `--modified-since`  | query    | no       | string             |             |
+| `--offset`          | query    | no       | string             |             |
+| `--opt-fields`      | query    | no       | array (repeatable) |             |
+| `--opt-pretty`      | query    | no       | boolean            |             |
+| `--releases`        | query    | no       | string             |             |
+| `--type`            | query    | no       | string             |             |
+| `--work-stage`      | query    | no       | string             |             |
+
+```bash
+asn command-teamspaces get-command-teamspace-tickets <teamspace_gid>
+```
+
+### `asn command-teamspaces get-command-teamspaces`
+
+GET `/command/teamspaces` — read-only, paginated
+
+Required scope: command_teamspaces:read
+
+| Flag / argument | Location | Required | Type               | Description |
+| --------------- | -------- | -------- | ------------------ | ----------- |
+| `--is-archived` | query    | no       | boolean            |             |
+| `--limit`       | query    | no       | integer            |             |
+| `--offset`      | query    | no       | string             |             |
+| `--opt-fields`  | query    | no       | array (repeatable) |             |
+| `--opt-pretty`  | query    | no       | boolean            |             |
+| `--workspace`   | query    | yes      | string             |             |
+
+```bash
+asn command-teamspaces get-command-teamspaces --workspace <workspace>
+```
+
+### `asn command-teamspaces update-command-teamspace`
+
+PUT `/command/teamspaces/{teamspace_gid}` — **mutates data**
+
+Required scope: command_teamspaces:write
+
+| Flag / argument   | Location | Required | Type                   | Description                                 |
+| ----------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<teamspace_gid>` | path     | yes      | string                 |                                             |
+| `--body-json`     | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`         | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`    | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`    | query    | no       | boolean                |                                             |
+
+```bash
+asn command-teamspaces update-command-teamspace <teamspace_gid> --field key=value
+```
+
+## command-tickets
+
+### `asn command-tickets add-command-ticket-labels`
+
+POST `/command/tickets/{ticket_gid}/labels/add` — **mutates data**
+
+Required scope: command_tickets:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<ticket_gid>`  | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+| `--workspace`   | query    | no       | string                 |                                             |
+
+```bash
+asn command-tickets add-command-ticket-labels <ticket_gid> --field key=value
+```
+
+### `asn command-tickets create-command-ticket`
+
+POST `/command/tickets` — **mutates data**
+
+Required scope: command_tickets:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn command-tickets create-command-ticket --field key=value
+```
+
+### `asn command-tickets delete-command-ticket`
+
+DELETE `/command/tickets/{ticket_gid}` — **mutates data**
+
+Required scope: command_tickets:delete
+
+| Flag / argument | Location | Required | Type    | Description |
+| --------------- | -------- | -------- | ------- | ----------- |
+| `<ticket_gid>`  | path     | yes      | string  |             |
+| `--opt-pretty`  | query    | no       | boolean |             |
+| `--workspace`   | query    | no       | string  |             |
+
+```bash
+asn command-tickets delete-command-ticket <ticket_gid>
+```
+
+### `asn command-tickets get-command-ticket`
+
+GET `/command/tickets/{ticket_gid}` — read-only
+
+Required scope: command_tickets:read
+
+| Flag / argument | Location | Required | Type               | Description |
+| --------------- | -------- | -------- | ------------------ | ----------- |
+| `<ticket_gid>`  | path     | yes      | string             |             |
+| `--opt-fields`  | query    | no       | array (repeatable) |             |
+| `--opt-pretty`  | query    | no       | boolean            |             |
+| `--workspace`   | query    | no       | string             |             |
+
+```bash
+asn command-tickets get-command-ticket <ticket_gid>
+```
+
+### `asn command-tickets remove-command-ticket-labels`
+
+POST `/command/tickets/{ticket_gid}/labels/remove` — **mutates data**
+
+Required scope: command_tickets:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<ticket_gid>`  | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+| `--workspace`   | query    | no       | string                 |                                             |
+
+```bash
+asn command-tickets remove-command-ticket-labels <ticket_gid> --field key=value
+```
+
+### `asn command-tickets update-command-ticket`
+
+PUT `/command/tickets/{ticket_gid}` — **mutates data**
+
+Required scope: command_tickets:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<ticket_gid>`  | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+| `--workspace`   | query    | no       | string                 |                                             |
+
+```bash
+asn command-tickets update-command-ticket <ticket_gid> --field key=value
+```
+
+## command-to-dos
+
+### `asn command-to-dos create-command-todo`
+
+POST `/command/tickets/{ticket_gid}/todos` — **mutates data**
+
+Required scope: command_tickets:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<ticket_gid>`  | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+| `--workspace`   | query    | no       | string                 |                                             |
+
+```bash
+asn command-to-dos create-command-todo <ticket_gid> --field key=value
+```
+
+### `asn command-to-dos delete-command-todo`
+
+DELETE `/command/todos/{todo_gid}` — **mutates data**
+
+Required scope: command_tickets:delete
+
+| Flag / argument | Location | Required | Type    | Description |
+| --------------- | -------- | -------- | ------- | ----------- |
+| `<todo_gid>`    | path     | yes      | string  |             |
+| `--opt-pretty`  | query    | no       | boolean |             |
+
+```bash
+asn command-to-dos delete-command-todo <todo_gid>
+```
+
+### `asn command-to-dos get-command-todo`
+
+GET `/command/todos/{todo_gid}` — read-only
+
+Required scope: command_tickets:read
+
+| Flag / argument | Location | Required | Type               | Description |
+| --------------- | -------- | -------- | ------------------ | ----------- |
+| `<todo_gid>`    | path     | yes      | string             |             |
+| `--opt-fields`  | query    | no       | array (repeatable) |             |
+| `--opt-pretty`  | query    | no       | boolean            |             |
+
+```bash
+asn command-to-dos get-command-todo <todo_gid>
+```
+
+### `asn command-to-dos update-command-todo`
+
+PUT `/command/todos/{todo_gid}` — **mutates data**
+
+Required scope: command_tickets:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<todo_gid>`    | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn command-to-dos update-command-todo <todo_gid> --field key=value
 ```
 
 ## custom-field-settings
@@ -1216,7 +1945,7 @@ asn jobs get-job <job_gid>
 
 POST `/memberships` — **mutates data**
 
-Creates a new membership in a `goal`, `project`, `portfolio`, `custom_type`, or `custom_field`, where members can be Teams or Users.
+Creates a new membership in a `goal`, `project`, `portfolio`, `custom_type`, `custom_field`, `table`, or `record`, where members can be Teams or Users.
 
 | Flag / argument | Location | Required | Type                   | Description                                 |
 | --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
@@ -1232,7 +1961,7 @@ asn memberships create-membership
 
 DELETE `/memberships/{membership_gid}` — **mutates data**
 
-A specific, existing membership for a `goal`, `project`, `portfolio`, `custom_type`, or `custom_field` can be deleted by making a `DELETE` request
+A specific, existing membership for a `goal`, `project`, `portfolio`, `custom_type`, `custom_field`, `table`, or `record` can be deleted by making a `DELETE` request
 on the URL for that membership.
 
 | Flag / argument    | Location | Required | Type    | Description |
@@ -1248,7 +1977,7 @@ asn memberships delete-membership <membership_gid>
 
 GET `/memberships/{membership_gid}` — read-only
 
-Returns a `project_membership`, `goal_membership`, `portfolio_membership`, `custom_type_membership`, or `custom_field_membership` record for a membership id.
+Returns a `project_membership`, `goal_membership`, `portfolio_membership`, `custom_type_membership`, `custom_field_membership`, `table_membership`, or `record_membership` record for a membership id.
 
 | Flag / argument    | Location | Required | Type    | Description |
 | ------------------ | -------- | -------- | ------- | ----------- |
@@ -1263,7 +1992,7 @@ asn memberships get-membership <membership_gid>
 
 GET `/memberships` — read-only, paginated
 
-Returns compact `goal_membership`, `project_membership`, `portfolio_membership`, `custom_type_membership`, or `custom_field_membership` records. The possible types for `parent` in this request are `goal`, `project`, `portfolio`, `custom_type`, or `custom_field`. An additional member (user GID or team GID) can be passed in to filter to a specific membership.
+Returns compact `goal_membership`, `project_membership`, `portfolio_membership`, `custom_type_membership`, `custom_field_membership`, `table_membership`, or `record_membership` records. The possible types for `parent` in this request are `goal`, `project`, `portfolio`, `custom_type`, `custom_field`, `table`, or `record`. An additional member (user GID or team GID) can be passed in to filter to a specific membership.
 
 | Flag / argument      | Location | Required | Type               | Description |
 | -------------------- | -------- | -------- | ------------------ | ----------- |
@@ -1284,7 +2013,8 @@ asn memberships get-memberships
 PUT `/memberships/{membership_gid}` — **mutates data**
 
 An existing membership can be updated by making a `PUT` request on the membership. Only the fields provided in the `data` block will be updated;
-any unspecified fields will remain unchanged. Memberships on `goals`, `projects`, `portfolios`, `custom_types`, and `custom_fields` can be updated.
+any unspecified fields will remain unchanged. Memberships on `goals`, `projects`, `portfolios`, `custom_types`, `custom_fields`, `tables`, and `records` can be updated.
+Returns the full record of the updated membership.
 
 | Flag / argument    | Location | Required | Type                   | Description                                 |
 | ------------------ | -------- | -------- | ---------------------- | ------------------------------------------- |
@@ -1295,6 +2025,63 @@ any unspecified fields will remain unchanged. Memberships on `goals`, `projects`
 
 ```bash
 asn memberships update-membership <membership_gid> --field key=value
+```
+
+## notifications
+
+### `asn notifications get-notifications-for-user`
+
+GET `/users/{user_gid}/notifications` — read-only, paginated
+
+Required scope: notifications:read
+
+| Flag / argument | Location | Required | Type               | Description |
+| --------------- | -------- | -------- | ------------------ | ----------- |
+| `<user_gid>`    | path     | yes      | string             |             |
+| `--limit`       | query    | no       | integer            |             |
+| `--offset`      | query    | no       | string             |             |
+| `--opt-fields`  | query    | no       | array (repeatable) |             |
+| `--opt-pretty`  | query    | no       | boolean            |             |
+| `--workspace`   | query    | yes      | string             |             |
+
+```bash
+asn notifications get-notifications-for-user <user_gid> --workspace <workspace>
+```
+
+### `asn notifications mark-notifications-read-for-user`
+
+POST `/users/{user_gid}/notifications/markRead` — **mutates data**
+
+Required scope: notifications:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<user_gid>`    | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn notifications mark-notifications-read-for-user <user_gid> --field key=value
+```
+
+### `asn notifications mark-notifications-unread-for-user`
+
+POST `/users/{user_gid}/notifications/markUnread` — **mutates data**
+
+Required scope: notifications:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<user_gid>`    | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn notifications mark-notifications-unread-for-user <user_gid> --field key=value
 ```
 
 ## ooo-entries
@@ -1443,7 +2230,7 @@ asn portfolio-memberships get-portfolio-membership <portfolio_membership_gid>
 
 GET `/portfolio_memberships` — read-only, paginated
 
-Returns a list of portfolio memberships in compact representation. You must specify `portfolio`, `portfolio` and `user`, or `workspace` and `user`.
+Returns a list of portfolio memberships in compact representation.
 
 | Flag / argument | Location | Required | Type               | Description |
 | --------------- | -------- | -------- | ------------------ | ----------- |
@@ -2373,6 +3160,22 @@ Returns the updated project record.
 asn projects remove-members-for-project <project_gid> --field key=value
 ```
 
+### `asn projects rollup-project`
+
+POST `/projects/{project_gid}/rollup` — **mutates data**
+
+Required scope: projects:write
+
+| Flag / argument | Location | Required | Type               | Description |
+| --------------- | -------- | -------- | ------------------ | ----------- |
+| `<project_gid>` | path     | yes      | string             |             |
+| `--opt-fields`  | query    | no       | array (repeatable) |             |
+| `--opt-pretty`  | query    | no       | boolean            |             |
+
+```bash
+asn projects rollup-project <project_gid>
+```
+
 ### `asn projects search-projects-for-workspace`
 
 GET `/workspaces/{workspace_gid}/projects/search` — read-only
@@ -2398,6 +3201,7 @@ Required scope: projects:read
 | `--due-on`              | query    | no       | string             |             |
 | `--due-on-after`        | query    | no       | string             |             |
 | `--due-on-before`       | query    | no       | string             |             |
+| `--limit`               | query    | no       | integer            |             |
 | `--members-any`         | query    | no       | string             |             |
 | `--members-not`         | query    | no       | string             |             |
 | `--opt-fields`          | query    | no       | array (repeatable) |             |
@@ -2543,6 +3347,125 @@ Returns the reactions with a specified emoji base character on the object.
 asn reactions get-reactions-on-object --emoji-base <emoji_base> --target <target>
 ```
 
+## records
+
+### `asn records create-record`
+
+POST `/records` — **mutates data**
+
+Required scope: records:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn records create-record --field key=value
+```
+
+### `asn records delete-record`
+
+DELETE `/records/{record_gid}` — **mutates data**
+
+Required scope: records:delete
+
+| Flag / argument | Location | Required | Type    | Description |
+| --------------- | -------- | -------- | ------- | ----------- |
+| `<record_gid>`  | path     | yes      | string  |             |
+| `--opt-pretty`  | query    | no       | boolean |             |
+
+```bash
+asn records delete-record <record_gid>
+```
+
+### `asn records get-record`
+
+GET `/records/{record_gid}` — read-only
+
+Required scope: records:read
+
+| Flag / argument | Location | Required | Type               | Description |
+| --------------- | -------- | -------- | ------------------ | ----------- |
+| `<record_gid>`  | path     | yes      | string             |             |
+| `--opt-fields`  | query    | no       | array (repeatable) |             |
+| `--opt-pretty`  | query    | no       | boolean            |             |
+
+```bash
+asn records get-record <record_gid>
+```
+
+### `asn records get-records-for-table`
+
+GET `/tables/{table_gid}/records` — read-only, paginated
+
+Required scope: records:read
+
+| Flag / argument    | Location | Required | Type               | Description |
+| ------------------ | -------- | -------- | ------------------ | ----------- |
+| `<table_gid>`      | path     | yes      | string             |             |
+| `--limit`          | query    | no       | integer            |             |
+| `--modified-since` | query    | no       | string             |             |
+| `--offset`         | query    | no       | string             |             |
+| `--opt-fields`     | query    | no       | array (repeatable) |             |
+| `--opt-pretty`     | query    | no       | boolean            |             |
+| `--sort-by`        | query    | no       | string             |             |
+
+```bash
+asn records get-records-for-table <table_gid>
+```
+
+### `asn records search-records-for-workspace`
+
+GET `/workspaces/{workspace_gid}/records/search` — read-only
+
+Required scope: records:read
+
+| Flag / argument       | Location | Required | Type               | Description |
+| --------------------- | -------- | -------- | ------------------ | ----------- |
+| `<workspace_gid>`     | path     | yes      | string             |             |
+| `--created-at-after`  | query    | no       | string             |             |
+| `--created-at-before` | query    | no       | string             |             |
+| `--created-on`        | query    | no       | string             |             |
+| `--created-on-after`  | query    | no       | string             |             |
+| `--created-on-before` | query    | no       | string             |             |
+| `--followers-any`     | query    | no       | string             |             |
+| `--followers-not`     | query    | no       | string             |             |
+| `--limit`             | query    | no       | integer            |             |
+| `--opt-fields`        | query    | no       | array (repeatable) |             |
+| `--opt-pretty`        | query    | no       | boolean            |             |
+| `--sort-ascending`    | query    | no       | boolean            |             |
+| `--sort-by`           | query    | no       | string             |             |
+| `--tables-all`        | query    | no       | string             |             |
+| `--tables-any`        | query    | no       | string             |             |
+| `--tables-not`        | query    | no       | string             |             |
+| `--teams-any`         | query    | no       | string             |             |
+| `--text`              | query    | no       | string             |             |
+
+```bash
+asn records search-records-for-workspace <workspace_gid>
+```
+
+### `asn records update-record`
+
+PUT `/records/{record_gid}` — **mutates data**
+
+Required scope: records:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<record_gid>`  | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn records update-record <record_gid> --field key=value
+```
+
 ## roles
 
 ### `asn roles create-role`
@@ -2606,10 +3529,10 @@ Required scope: roles:read
 | `--offset`      | query    | no       | string             |             |
 | `--opt-fields`  | query    | no       | array (repeatable) |             |
 | `--opt-pretty`  | query    | no       | boolean            |             |
-| `--workspace`   | query    | no       | string             |             |
+| `--workspace`   | query    | yes      | string             |             |
 
 ```bash
-asn roles get-roles
+asn roles get-roles --workspace <workspace>
 ```
 
 ### `asn roles update-role`
@@ -2671,8 +3594,7 @@ asn sections add-task-for-section <section_gid>
 
 POST `/projects/{project_gid}/sections` — **mutates data**
 
-Creates a new section in a project.
-Returns the full record of the newly created section.
+Required scope: projects:write
 
 | Flag / argument | Location | Required | Type                   | Description                                 |
 | --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
@@ -2690,8 +3612,7 @@ asn sections create-section-for-project <project_gid>
 
 DELETE `/sections/{section_gid}` — **mutates data**
 
-A specific, existing section can be deleted by making a DELETE request on
-the URL for that section.
+Required scope: projects:write
 
 | Flag / argument | Location | Required | Type    | Description |
 | --------------- | -------- | -------- | ------- | ----------- |
@@ -2706,7 +3627,7 @@ asn sections delete-section <section_gid>
 
 GET `/sections/{section_gid}` — read-only
 
-Returns the complete record for a single section.
+Required scope: projects:read
 
 | Flag / argument | Location | Required | Type               | Description |
 | --------------- | -------- | -------- | ------------------ | ----------- |
@@ -2722,7 +3643,7 @@ asn sections get-section <section_gid>
 
 GET `/projects/{project_gid}/sections` — read-only, paginated
 
-Returns the compact records for all sections in the specified project.
+Required scope: projects:read
 
 | Flag / argument | Location | Required | Type               | Description |
 | --------------- | -------- | -------- | ------------------ | ----------- |
@@ -2740,8 +3661,7 @@ asn sections get-sections-for-project <project_gid>
 
 POST `/projects/{project_gid}/sections/insert` — **mutates data**
 
-Move sections relative to each other. One of
-`before_section` or `after_section` is required.
+Required scope: projects:write
 
 | Flag / argument | Location | Required | Type                   | Description                                 |
 | --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
@@ -2758,10 +3678,7 @@ asn sections insert-section-for-project <project_gid>
 
 PUT `/sections/{section_gid}` — **mutates data**
 
-A specific, existing section can be updated by making a PUT request on
-the URL for that project. Only the fields provided in the `data` block
-will be updated; any unspecified fields will remain unchanged. (note that
-at this time, the only field that can be updated is the `name` field.)
+Required scope: projects:write
 
 | Flag / argument | Location | Required | Type                   | Description                                 |
 | --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
@@ -2779,7 +3696,7 @@ asn sections update-section <section_gid>
 
 ### `asn status-updates create-status-for-object`
 
-POST `/status_updates` — **mutates data**, paginated
+POST `/status_updates` — **mutates data**
 
 Creates a new status update on an object.
 Returns the full record of the newly created status update.
@@ -2788,8 +3705,6 @@ Returns the full record of the newly created status update.
 | --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
 | `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
 | `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
-| `--limit`       | query    | no       | integer                |                                             |
-| `--offset`      | query    | no       | string                 |                                             |
 | `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
 | `--opt-pretty`  | query    | no       | boolean                |                                             |
 
@@ -2816,7 +3731,7 @@ asn status-updates delete-status <status_update_gid>
 
 GET `/status_updates/{status_update_gid}` — read-only
 
-Returns the complete record for a single status update.
+Returns the complete record for a single status update. When requested, `html_text` includes tables and their cell contents as HTML.
 
 | Flag / argument       | Location | Required | Type               | Description |
 | --------------------- | -------- | -------- | ------------------ | ----------- |
@@ -2832,7 +3747,7 @@ asn status-updates get-status <status_update_gid>
 
 GET `/status_updates` — read-only, paginated
 
-Returns the compact status update records for all updates on the object.
+Returns the compact status update records for all updates on the object. When requested, `html_text` includes tables and their cell contents as HTML.
 
 | Flag / argument   | Location | Required | Type               | Description |
 | ----------------- | -------- | -------- | ------------------ | ----------- |
@@ -2865,6 +3780,24 @@ Required scope: stories:write
 
 ```bash
 asn stories create-story-for-goal <goal_gid> --field key=value
+```
+
+### `asn stories create-story-for-record`
+
+POST `/records/{record_gid}/stories` — **mutates data**
+
+Required scope: stories:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<record_gid>`  | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn stories create-story-for-record <record_gid> --field key=value
 ```
 
 ### `asn stories create-story-for-task`
@@ -2906,16 +3839,40 @@ GET `/goals/{goal_gid}/stories` — read-only, paginated
 
 Required scope: stories:read
 
-| Flag / argument | Location | Required | Type               | Description |
-| --------------- | -------- | -------- | ------------------ | ----------- |
-| `<goal_gid>`    | path     | yes      | string             |             |
-| `--limit`       | query    | no       | integer            |             |
-| `--offset`      | query    | no       | string             |             |
-| `--opt-fields`  | query    | no       | array (repeatable) |             |
-| `--opt-pretty`  | query    | no       | boolean            |             |
+| Flag / argument      | Location | Required | Type               | Description |
+| -------------------- | -------- | -------- | ------------------ | ----------- |
+| `<goal_gid>`         | path     | yes      | string             |             |
+| `--created-after`    | query    | no       | string             |             |
+| `--limit`            | query    | no       | integer            |             |
+| `--offset`           | query    | no       | string             |             |
+| `--opt-fields`       | query    | no       | array (repeatable) |             |
+| `--opt-pretty`       | query    | no       | boolean            |             |
+| `--resource-subtype` | query    | no       | string             |             |
+| `--sort-ascending`   | query    | no       | boolean            |             |
 
 ```bash
 asn stories get-stories-for-goal <goal_gid>
+```
+
+### `asn stories get-stories-for-record`
+
+GET `/records/{record_gid}/stories` — read-only, paginated
+
+Required scope: stories:read
+
+| Flag / argument      | Location | Required | Type               | Description |
+| -------------------- | -------- | -------- | ------------------ | ----------- |
+| `<record_gid>`       | path     | yes      | string             |             |
+| `--created-after`    | query    | no       | string             |             |
+| `--limit`            | query    | no       | integer            |             |
+| `--offset`           | query    | no       | string             |             |
+| `--opt-fields`       | query    | no       | array (repeatable) |             |
+| `--opt-pretty`       | query    | no       | boolean            |             |
+| `--resource-subtype` | query    | no       | string             |             |
+| `--sort-ascending`   | query    | no       | boolean            |             |
+
+```bash
+asn stories get-stories-for-record <record_gid>
 ```
 
 ### `asn stories get-stories-for-task`
@@ -2924,13 +3881,16 @@ GET `/tasks/{task_gid}/stories` — read-only, paginated
 
 Required scope: stories:read
 
-| Flag / argument | Location | Required | Type               | Description |
-| --------------- | -------- | -------- | ------------------ | ----------- |
-| `<task_gid>`    | path     | yes      | string             |             |
-| `--limit`       | query    | no       | integer            |             |
-| `--offset`      | query    | no       | string             |             |
-| `--opt-fields`  | query    | no       | array (repeatable) |             |
-| `--opt-pretty`  | query    | no       | boolean            |             |
+| Flag / argument      | Location | Required | Type               | Description |
+| -------------------- | -------- | -------- | ------------------ | ----------- |
+| `<task_gid>`         | path     | yes      | string             |             |
+| `--created-after`    | query    | no       | string             |             |
+| `--limit`            | query    | no       | integer            |             |
+| `--offset`           | query    | no       | string             |             |
+| `--opt-fields`       | query    | no       | array (repeatable) |             |
+| `--opt-pretty`       | query    | no       | boolean            |             |
+| `--resource-subtype` | query    | no       | string             |             |
+| `--sort-ascending`   | query    | no       | boolean            |             |
 
 ```bash
 asn stories get-stories-for-task <task_gid>
@@ -2968,6 +3928,163 @@ Required scope: stories:write
 
 ```bash
 asn stories update-story <story_gid> --field key=value
+```
+
+## tables
+
+### `asn tables add-custom-field-setting-for-table`
+
+POST `/tables/{table_gid}/addCustomFieldSetting` — **mutates data**
+
+Required scope: tables:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<table_gid>`   | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn tables add-custom-field-setting-for-table <table_gid> --field key=value
+```
+
+### `asn tables create-table`
+
+POST `/tables` — **mutates data**
+
+Required scope: tables:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn tables create-table --field key=value
+```
+
+### `asn tables delete-table`
+
+DELETE `/tables/{table_gid}` — **mutates data**
+
+Required scope: tables:delete
+
+| Flag / argument | Location | Required | Type    | Description |
+| --------------- | -------- | -------- | ------- | ----------- |
+| `<table_gid>`   | path     | yes      | string  |             |
+| `--opt-pretty`  | query    | no       | boolean |             |
+
+```bash
+asn tables delete-table <table_gid>
+```
+
+### `asn tables get-custom-field-settings-for-table`
+
+GET `/tables/{table_gid}/custom_field_settings` — read-only, paginated
+
+Required scope: tables:read
+
+| Flag / argument | Location | Required | Type               | Description |
+| --------------- | -------- | -------- | ------------------ | ----------- |
+| `<table_gid>`   | path     | yes      | string             |             |
+| `--limit`       | query    | no       | integer            |             |
+| `--offset`      | query    | no       | string             |             |
+| `--opt-fields`  | query    | no       | array (repeatable) |             |
+| `--opt-pretty`  | query    | no       | boolean            |             |
+
+```bash
+asn tables get-custom-field-settings-for-table <table_gid>
+```
+
+### `asn tables get-custom-field-settings-for-table-legacy`
+
+GET `/tables/{table_gid}/getCustomFieldSettings` — read-only, paginated
+
+Required scope: tables:read
+
+| Flag / argument | Location | Required | Type               | Description |
+| --------------- | -------- | -------- | ------------------ | ----------- |
+| `<table_gid>`   | path     | yes      | string             |             |
+| `--limit`       | query    | no       | integer            |             |
+| `--offset`      | query    | no       | string             |             |
+| `--opt-fields`  | query    | no       | array (repeatable) |             |
+| `--opt-pretty`  | query    | no       | boolean            |             |
+
+```bash
+asn tables get-custom-field-settings-for-table-legacy <table_gid>
+```
+
+### `asn tables get-table`
+
+GET `/tables/{table_gid}` — read-only
+
+Required scope: tables:read
+
+| Flag / argument | Location | Required | Type               | Description |
+| --------------- | -------- | -------- | ------------------ | ----------- |
+| `<table_gid>`   | path     | yes      | string             |             |
+| `--opt-fields`  | query    | no       | array (repeatable) |             |
+| `--opt-pretty`  | query    | no       | boolean            |             |
+
+```bash
+asn tables get-table <table_gid>
+```
+
+### `asn tables get-tables-for-workspace`
+
+GET `/workspaces/{workspace_gid}/tables` — read-only, paginated
+
+Required scope: tables:read
+
+| Flag / argument   | Location | Required | Type               | Description |
+| ----------------- | -------- | -------- | ------------------ | ----------- |
+| `<workspace_gid>` | path     | yes      | string             |             |
+| `--limit`         | query    | no       | integer            |             |
+| `--offset`        | query    | no       | string             |             |
+| `--opt-fields`    | query    | no       | array (repeatable) |             |
+| `--opt-pretty`    | query    | no       | boolean            |             |
+
+```bash
+asn tables get-tables-for-workspace <workspace_gid>
+```
+
+### `asn tables remove-custom-field-setting-for-table`
+
+POST `/tables/{table_gid}/removeCustomFieldSetting` — **mutates data**
+
+Required scope: tables:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<table_gid>`   | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn tables remove-custom-field-setting-for-table <table_gid> --field key=value
+```
+
+### `asn tables update-table`
+
+PUT `/tables/{table_gid}` — **mutates data**
+
+Required scope: tables:write
+
+| Flag / argument | Location | Required | Type                   | Description                                 |
+| --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
+| `<table_gid>`   | path     | yes      | string                 |                                             |
+| `--body-json`   | body     | yes      | json                   | @file                                       | -   | Complete JSON request body, inline, from @file, or stdin |
+| `--field`       | body     | no       | key=value (repeatable) | Set one request body field; may be repeated |
+| `--opt-fields`  | query    | no       | array (repeatable)     |                                             |
+| `--opt-pretty`  | query    | no       | boolean                |                                             |
+
+```bash
+asn tables update-table <table_gid> --field key=value
 ```
 
 ## tags
@@ -3606,6 +4723,22 @@ Required scope: tasks:write
 asn tasks remove-tag-for-task <task_gid> --field key=value
 ```
 
+### `asn tasks rollup-task`
+
+POST `/tasks/{task_gid}/rollup` — **mutates data**
+
+Required scope: tasks:write
+
+| Flag / argument | Location | Required | Type               | Description |
+| --------------- | -------- | -------- | ------------------ | ----------- |
+| `<task_gid>`    | path     | yes      | string             |             |
+| `--opt-fields`  | query    | no       | array (repeatable) |             |
+| `--opt-pretty`  | query    | no       | boolean            |             |
+
+```bash
+asn tasks rollup-task <task_gid>
+```
+
 ### `asn tasks search-tasks-for-workspace`
 
 GET `/workspaces/{workspace_gid}/tasks/search` — read-only
@@ -3645,6 +4778,7 @@ Required scope: tasks:read
 | `--is-blocking`         | query    | no       | boolean            |             |
 | `--is-subtask`          | query    | no       | boolean            |             |
 | `--liked-by-not`        | query    | no       | string             |             |
+| `--limit`               | query    | no       | integer            |             |
 | `--modified-at-after`   | query    | no       | string             |             |
 | `--modified-at-before`  | query    | no       | string             |             |
 | `--modified-on`         | query    | no       | string             |             |
@@ -3881,6 +5015,7 @@ asn teams get-teams-for-workspace <workspace_gid>
 POST `/teams/{team_gid}/removeUser` — **mutates data**
 
 The user making this call must be a member of the team in order to remove themselves or others.
+A user who is the billing owner of the workspace or organization cannot be removed from a team through this endpoint.
 
 | Flag / argument | Location | Required | Type                   | Description                                 |
 | --------------- | -------- | -------- | ---------------------- | ------------------------------------------- |
@@ -4100,6 +5235,7 @@ Required scope: time_tracking_entries:read
 
 | Flag / argument               | Location | Required | Type               | Description |
 | ----------------------------- | -------- | -------- | ------------------ | ----------- |
+| `--assignee`                  | query    | no       | string             |             |
 | `--attributable-to`           | query    | no       | string             |             |
 | `--entered-on-end-date`       | query    | no       | string             |             |
 | `--entered-on-start-date`     | query    | no       | string             |             |
@@ -4123,13 +5259,15 @@ GET `/tasks/{task_gid}/time_tracking_entries` — read-only, paginated
 
 Required scope: time_tracking_entries:read
 
-| Flag / argument | Location | Required | Type               | Description |
-| --------------- | -------- | -------- | ------------------ | ----------- |
-| `<task_gid>`    | path     | yes      | string             |             |
-| `--limit`       | query    | no       | integer            |             |
-| `--offset`      | query    | no       | string             |             |
-| `--opt-fields`  | query    | no       | array (repeatable) |             |
-| `--opt-pretty`  | query    | no       | boolean            |             |
+| Flag / argument           | Location | Required | Type               | Description |
+| ------------------------- | -------- | -------- | ------------------ | ----------- |
+| `<task_gid>`              | path     | yes      | string             |             |
+| `--entered-on-end-date`   | query    | no       | string             |             |
+| `--entered-on-start-date` | query    | no       | string             |             |
+| `--limit`                 | query    | no       | integer            |             |
+| `--offset`                | query    | no       | string             |             |
+| `--opt-fields`            | query    | no       | array (repeatable) |             |
+| `--opt-pretty`            | query    | no       | boolean            |             |
 
 ```bash
 asn time-tracking-entries get-time-tracking-entries-for-task <task_gid>
