@@ -586,7 +586,7 @@ test('resolved non-read-only resource workspace permits the mutation', async () 
   const client = new transportModule.AsanaClient({
     token: 'safe-test-token',
     workspaces: [{ gid: '111111', readOnly: true }],
-    fetch: async (input: string | URL | Request, init?: RequestInit) => {
+    fetch: async (_input: string | URL | Request, init?: RequestInit) => {
       const method = init?.method ?? 'GET';
       calls.push(method);
       return method === 'GET'
@@ -610,7 +610,7 @@ test('attachment workspace resolution blocks DELETE and caches the lookup', asyn
   const client = new transportModule.AsanaClient({
     token: 'safe-test-token',
     workspaces: [{ gid: '111111', readOnly: true }],
-    fetch: async (input: string | URL | Request, init?: RequestInit) => {
+    fetch: async (_input: string | URL | Request, init?: RequestInit) => {
       calls.push(init?.method ?? 'GET');
       return Response.json({ data: { workspace: { gid: '111111' } } });
     },
@@ -821,7 +821,7 @@ test('resource with no resolvable container still fails closed', async () => {
   const client = new transportModule.AsanaClient({
     token: 'safe-test-token',
     workspaces: [{ gid: '2222222222222222', readOnly: true }],
-    fetch: async (input: string | URL | Request, init?: RequestInit) => {
+    fetch: async (_input: string | URL | Request, init?: RequestInit) => {
       const method = init?.method ?? 'GET';
       calls.push(method);
       return Response.json({ data: { gid: 'x' } });
@@ -1894,7 +1894,7 @@ test('a resource whose declared link is absent from the response exits READONLY_
   const client = new transportModule.AsanaClient({
     token: 'safe-test-token',
     workspaces: [{ gid: '1111111111111111', readOnly: true }],
-    fetch: async (input: string | URL | Request, init?: RequestInit) => {
+    fetch: async (_input: string | URL | Request, init?: RequestInit) => {
       const method = init?.method ?? 'GET';
       calls.push(method);
       if (method !== 'GET') return Response.json({ data: { gid: 'sto-1' } });

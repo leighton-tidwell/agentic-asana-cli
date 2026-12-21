@@ -420,7 +420,7 @@ export class AsanaClient {
   ): Promise<Page<T>> {
     const data: T[] = [];
     let offset: string | undefined;
-    let resumePage: Page<T>['next_page'];
+    let resumePage: Page<T>['next_page'] = null;
 
     do {
       const url = new URL(`https://app.asana.com/api/1.0${path}`);
